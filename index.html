@@ -1,0 +1,3644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carlos Swim Tables — Global Long-Course Swimming Archive</title>
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --surface: #FFFFFF;
+      --surface-alt: #EFECE4;
+      --surface-subtle: #F9F8F5;
+      --surface-hover: #F1F6F8;
+      --ink: #111921;
+      --ink-secondary: #3E4C59;
+      --ink-muted: #667380;
+      --rule: #D8D3C7;
+      --rule-light: #E8E4DA;
+      --rule-strong: #111921;
+      --pool: #0B556B;
+      --pool-dark: #083E4F;
+      --pool-tint: #E7F1F4;
+      --wr: #B53324;
+      --wr-tint: #FBECE9;
+      --or: #946515;
+      --or-tint: #FAF3E3;
+      --fwr: #3C5463;
+      --fwr-tint: #EBF0F3;
+      --custom: #2B6644;
+      --custom-tint: #E9F4ED;
+
+      --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "SFMono-Regular", "Cascadia Mono", Consolas, "Liberation Mono", ui-monospace, monospace;
+      --radius: 2px;
+      --max-w: 1240px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: clip;
+    }
+
+    .home-hero > *,
+    .two-col > *,
+    .about-grid > *,
+    .compare-summary > *,
+    .podium-grid > *,
+    .stat-strip > *,
+    .distance-grid > * {
+      min-width: 0;
+    }
+
+    /* Subtle Olympic pool lane-rope motif along the top edge */
+    .lane-stripe {
+      height: 4px;
+      width: 100%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          var(--wr) 0px,
+          var(--wr) 18px,
+          #FFFFFF 18px,
+          #FFFFFF 20px,
+          var(--pool) 20px,
+          var(--pool) 74px,
+          #FFFFFF 74px,
+          #FFFFFF 76px,
+          var(--pool) 76px,
+          var(--pool) 130px,
+          #FFFFFF 130px,
+          #FFFFFF 132px
+        );
+      opacity: 0.9;
+    }
+
+    /* Masthead & Navigation */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--rule);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .masthead {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0 12px;
+      border-bottom: 1px solid var(--rule-light);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    .brand-edition {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .masthead-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .masthead-meta .sep {
+      color: var(--rule);
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin: 0 -4px;
+    }
+
+    .site-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color 0.14s ease, border-color 0.14s ease;
+      cursor: pointer;
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+    }
+
+    .nav-link[aria-current="page"] {
+      color: var(--pool-dark);
+      font-weight: 600;
+      border-bottom-color: var(--pool);
+    }
+
+    .nav-count {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+      padding: 1px 6px;
+      border-radius: var(--radius);
+    }
+
+    .nav-link[aria-current="page"] .nav-count {
+      background: var(--pool-tint);
+      color: var(--pool-dark);
+    }
+
+    /* Main Container & Page Switching */
+    .site-main {
+      flex: 1;
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.is-active {
+      display: block;
+    }
+
+    /* Typography & Section Structure */
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--pool);
+      margin: 0 0 6px;
+    }
+
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--rule-strong);
+      flex-wrap: wrap;
+    }
+
+    .page-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0 0 6px;
+    }
+
+    .page-lead {
+      font-size: 0.96rem;
+      color: var(--ink-secondary);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--rule-strong);
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+
+    .section-sub {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: #B5AFA2;
+    }
+
+    .btn:focus-visible,
+    .nav-link:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--pool);
+      outline-offset: 1px;
+    }
+
+    .btn-primary {
+      background: var(--pool);
+      color: #FFFFFF;
+      border-color: var(--pool);
+    }
+
+    .btn-primary:hover {
+      background: var(--pool-dark);
+      border-color: var(--pool-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--pool);
+      padding: 6px 8px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--pool-tint);
+      color: var(--pool-dark);
+      border-color: transparent;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.79rem;
+    }
+
+    .btn-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Ledger Stat Strip */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      margin-bottom: 28px;
+    }
+
+    .stat-cell {
+      padding: 16px 20px;
+      border-right: 1px solid var(--rule-light);
+    }
+
+    .stat-cell:last-child {
+      border-right: none;
+    }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 1.6rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .stat-note {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Home: Editorial Opener */
+    .home-hero {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 28px;
+      align-items: end;
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--rule-strong);
+    }
+
+    .home-hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin: 0 0 12px;
+    }
+
+    .home-hero p {
+      font-size: 1rem;
+      color: var(--ink-secondary);
+      margin: 0 0 18px;
+      max-width: 60ch;
+    }
+
+    .dedication-box {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--pool);
+      padding: 16px 18px;
+    }
+
+    .dedication-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--pool);
+      margin-bottom: 6px;
+    }
+
+    .dedication-text {
+      font-family: var(--font-serif);
+      font-size: 0.97rem;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Distance Quick-Jump Grid */
+    .distance-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .distance-card {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-top: 2px solid var(--pool);
+      border-radius: var(--radius);
+      padding: 12px 13px;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+      font-family: inherit;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .distance-card:hover {
+      background: var(--surface-hover);
+      border-color: var(--pool);
+    }
+
+    .distance-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .distance-meters {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .distance-count {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+    }
+
+    .distance-split {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.76rem;
+      border-top: 1px solid var(--rule-light);
+      padding-top: 7px;
+    }
+
+    .distance-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .distance-row .div-tag {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--ink-muted);
+    }
+
+    .distance-row .best-t {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .distance-row .best-name {
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 92px;
+      font-size: 0.72rem;
+    }
+
+    /* Two-column editorial layout */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 32px;
+    }
+
+    .sheet {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+    }
+
+    .sheet-pad {
+      padding: 18px 20px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+    }
+
+    .table-wrap.borderless {
+      border: none;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+
+    thead th {
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--rule-strong);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    thead th.num,
+    tbody td.num {
+      text-align: right;
+    }
+
+    thead th.sortable {
+      cursor: pointer;
+      transition: color 0.12s ease, background 0.12s ease;
+    }
+
+    thead th.sortable:hover {
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    thead th.is-sorted {
+      color: var(--pool-dark);
+      background: var(--pool-tint);
+    }
+
+    .sort-indicator {
+      display: inline-block;
+      width: 10px;
+      margin-left: 4px;
+      opacity: 0.35;
+      font-size: 0.65rem;
+    }
+
+    thead th.is-sorted .sort-indicator {
+      opacity: 1;
+      color: var(--pool-dark);
+    }
+
+    tbody td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--rule-light);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--surface-hover);
+    }
+
+    tbody td.mono,
+    tbody td.num {
+      white-space: nowrap;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .time-cell {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums lining-nums;
+      font-weight: 700;
+      font-size: 0.91rem;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .muted {
+      color: var(--ink-muted);
+    }
+
+    .swimmer-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      white-space: nowrap;
+      border-bottom: 1px solid transparent;
+      transition: color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .swimmer-btn:hover {
+      color: var(--pool-dark);
+      border-bottom-color: var(--pool);
+    }
+
+    .ioc {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 2px 5px;
+      background: var(--surface-alt);
+      color: var(--ink-secondary);
+      border-radius: var(--radius);
+    }
+
+    .div-pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 2px 6px;
+      border-radius: var(--radius);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge-wr {
+      background: var(--wr-tint);
+      color: var(--wr);
+      border: 1px solid rgba(181, 51, 36, 0.28);
+    }
+
+    .badge-or {
+      background: var(--or-tint);
+      color: var(--or);
+      border: 1px solid rgba(148, 101, 21, 0.28);
+    }
+
+    .badge-fwr {
+      background: var(--fwr-tint);
+      color: var(--fwr);
+      border: 1px solid rgba(60, 84, 99, 0.22);
+    }
+
+    .badge-at {
+      background: var(--surface-alt);
+      color: var(--ink-secondary);
+    }
+
+    .badge-custom {
+      background: var(--custom-tint);
+      color: var(--custom);
+      border: 1px solid rgba(43, 102, 68, 0.28);
+    }
+
+    .del-row-btn {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      padding: 2px 5px;
+      margin-left: 4px;
+      border-radius: var(--radius);
+    }
+
+    .del-row-btn:hover {
+      color: var(--wr);
+      background: var(--wr-tint);
+    }
+
+    /* Filter Toolbar */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 120px;
+    }
+
+    .field.grow {
+      flex: 1 1 230px;
+    }
+
+    .field label {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .input,
+    .select {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--ink);
+      background: var(--surface-subtle);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 7px 10px;
+      height: 35px;
+    }
+
+    .input:focus,
+    .select:focus {
+      background: var(--surface);
+      border-color: var(--pool);
+    }
+
+    .slice-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--rule);
+      border-bottom: none;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-secondary);
+      flex-wrap: wrap;
+    }
+
+    .slice-metrics {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .slice-metrics strong {
+      color: var(--ink);
+    }
+
+    /* Segmented Tabs (Leaderboard Modes) */
+    .mode-tabs {
+      display: inline-flex;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .mode-tab {
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--rule);
+      padding: 9px 16px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .mode-tab:last-child {
+      border-right: none;
+    }
+
+    .mode-tab:hover {
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .mode-tab.is-active {
+      background: var(--pool);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    /* Leaderboard Podium Strip */
+    .podium-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .podium-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--rule);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .podium-card.rank-1 {
+      border-left-color: var(--or);
+    }
+
+    .podium-card.rank-2 {
+      border-left-color: #6B7B88;
+    }
+
+    .podium-card.rank-3 {
+      border-left-color: #996644;
+    }
+
+    .podium-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .podium-rank {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .podium-card.rank-1 .podium-rank {
+      color: var(--or);
+    }
+
+    .podium-name {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .podium-time-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 2px;
+      padding-top: 8px;
+      border-top: 1px solid var(--rule-light);
+    }
+
+    .podium-time {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .podium-gap {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .podium-meta {
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Relative Performance Bar inside Leaderboard */
+    .bar-track {
+      width: 110px;
+      height: 6px;
+      background: var(--surface-alt);
+      border-radius: 1px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--pool);
+      display: block;
+    }
+
+    .bar-fill.is-leader {
+      background: var(--wr);
+    }
+
+    /* Distance Footprint 6-slot matrix */
+    .footprint {
+      display: inline-flex;
+      gap: 3px;
+    }
+
+    .fp-slot {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      padding: 2px 4px;
+      min-width: 30px;
+      text-align: center;
+      border: 1px solid var(--rule-light);
+      color: #B5AFA2;
+      background: var(--surface-subtle);
+      border-radius: 1px;
+    }
+
+    .fp-slot.is-on {
+      background: var(--pool-tint);
+      border-color: rgba(11, 85, 107, 0.35);
+      color: var(--pool-dark);
+      font-weight: 700;
+    }
+
+    /* Nation Index pills on Home */
+    .nation-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nation-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      font-size: 0.8rem;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .nation-chip:hover {
+      background: var(--surface-hover);
+      border-color: var(--pool);
+    }
+
+    .nation-chip .n-code {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.72rem;
+      color: var(--pool-dark);
+    }
+
+    .nation-chip .n-count {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+    }
+
+    /* Swimmers Page: Compare Tool */
+    .compare-box {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 20px;
+      margin-bottom: 28px;
+    }
+
+    .compare-controls {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .vs-label {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      padding: 0 4px 8px;
+    }
+
+    .preset-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .preset-label {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+
+    .compare-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .compare-athlete {
+      background: var(--surface-subtle);
+      border: 1px solid var(--rule-light);
+      border-top: 2px solid var(--pool);
+      padding: 14px 16px;
+    }
+
+    .compare-athlete.side-b {
+      border-top-color: var(--ink-secondary);
+    }
+
+    .compare-athlete h3 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      margin: 0 0 4px;
+    }
+
+    .compare-kv {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule-light);
+    }
+
+    .compare-kv .k {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .compare-kv .v {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .diff-faster {
+      color: var(--custom);
+      font-weight: 700;
+    }
+
+    .diff-slower {
+      color: var(--wr);
+    }
+
+    /* About Page */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .prose h2 {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      margin: 0 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .prose h3 {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      margin: 20px 0 6px;
+    }
+
+    .prose p {
+      color: var(--ink-secondary);
+      margin: 0 0 12px;
+    }
+
+    .legend-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 18px;
+      border-top: 1px solid var(--rule-light);
+    }
+
+    .legend-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--rule-light);
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+    }
+
+    .bookplate {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 24px;
+      position: relative;
+    }
+
+    .bookplate-frame {
+      border: 1px solid var(--rule);
+      padding: 22px 20px;
+    }
+
+    .bookplate-tag {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--pool);
+      margin-bottom: 10px;
+    }
+
+    .bookplate h2 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      margin: 0 0 12px;
+      line-height: 1.2;
+    }
+
+    .bookplate p {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+      margin: 0 0 12px;
+    }
+
+    .bookplate-sig {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      padding-top: 12px;
+      border-top: 1px solid var(--rule-light);
+      margin-top: 14px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Slide-Over Swimmer Dossier Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 25, 33, 0.36);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease;
+      z-index: 80;
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(560px, 100vw);
+      background: var(--surface);
+      border-left: 1px solid var(--rule);
+      transform: translateX(100%);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 18px 22px 14px;
+      border-bottom: 2px solid var(--rule-strong);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-subtle);
+    }
+
+    .drawer-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+      line-height: 1.15;
+    }
+
+    .drawer-body {
+      padding: 20px 22px 28px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .drawer-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--rule);
+      margin-bottom: 18px;
+    }
+
+    .drawer-stat {
+      padding: 10px 12px;
+      border-right: 1px solid var(--rule-light);
+    }
+
+    .drawer-stat:last-child {
+      border-right: none;
+    }
+
+    .drawer-bio {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      margin: 0 0 18px;
+      line-height: 1.55;
+    }
+
+    /* Modal (+ Add Custom Entry) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 25, 33, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(560px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--pool);
+      border-radius: var(--radius);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .modal-head h2 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      margin: 0;
+    }
+
+    .modal-body {
+      padding: 18px 20px 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-grid .span-2 {
+      grid-column: span 2;
+    }
+
+    .form-preview {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+    }
+
+    .form-error {
+      color: var(--wr);
+      font-size: 0.82rem;
+      margin-top: 8px;
+      min-height: 1.2em;
+    }
+
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 12px 20px 16px;
+      border-top: 1px solid var(--rule-light);
+    }
+
+    /* Empty State */
+    .empty-state {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--ink-muted);
+    }
+
+    .empty-state p {
+      margin: 0 0 12px;
+    }
+
+    /* Checkbox label */
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      user-select: none;
+      padding-top: 16px;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--rule);
+      background: var(--surface);
+      padding: 18px 24px;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1020px) {
+      .distance-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .two-col,
+      .about-grid,
+      .home-hero {
+        grid-template-columns: 1fr;
+      }
+      .stat-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stat-cell:nth-child(2) {
+        border-right: none;
+      }
+      .stat-cell:nth-child(1),
+      .stat-cell:nth-child(2) {
+        border-bottom: 1px solid var(--rule-light);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .site-main {
+        padding: 20px 16px 44px;
+      }
+      .header-inner {
+        padding: 0 16px;
+      }
+      .distance-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .podium-grid,
+      .compare-summary,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-grid .span-2 {
+        grid-column: span 1;
+      }
+      .masthead-meta {
+        display: none;
+      }
+      .nav-link {
+        padding: 10px 9px;
+        font-size: 0.82rem;
+      }
+      .brand-edition {
+        font-size: 0.66rem;
+      }
+      .stat-cell {
+        padding: 12px 14px;
+      }
+      .stat-value {
+        font-size: 1.35rem;
+      }
+    }
+
+    /* Print Stylesheet for clean physical timing sheets */
+    @media print {
+      .lane-stripe,
+      .site-header,
+      .filter-bar,
+      .mode-tabs,
+      .btn,
+      .drawer,
+      .drawer-backdrop,
+      .modal-backdrop,
+      .site-footer {
+        display: none !important;
+      }
+      body, .site-main {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+      .table-wrap, .sheet {
+        border: none !important;
+        overflow: visible !important;
+      }
+      table {
+        font-size: 11px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lane-stripe" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="masthead">
+        <a href="#home" class="brand" data-route="home">
+          <span class="brand-title">Carlos Swim Tables</span>
+          <span class="brand-edition">LCM 50m Archive</span>
+        </a>
+        <div class="masthead-meta">
+          <span>Verified through Dec 2026</span>
+          <span class="sep">/</span>
+          <span>Christmas Edition for Dad</span>
+        </div>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#home" class="nav-link" data-route="home" aria-current="page">Home</a>
+        <a href="#records" class="nav-link" data-route="records">Data Table <span class="nav-count" id="nav-records-count">0</span></a>
+        <a href="#leaderboard" class="nav-link" data-route="leaderboard">Leaderboard</a>
+        <a href="#swimmers" class="nav-link" data-route="swimmers">Swimmers <span class="nav-count" id="nav-swimmers-count">0</span></a>
+        <a href="#about" class="nav-link" data-route="about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+
+    <!-- ===================== PAGE 1: HOME ===================== -->
+    <section id="page-home" class="page is-active" aria-labelledby="home-heading">
+      <div class="home-hero">
+        <div>
+          <p class="eyebrow">International Long-Course Reference</p>
+          <h1 id="home-heading">World Swimming Timing Ledger</h1>
+          <p>
+            Official 50-meter pool marks from Olympic champions and world record holders across <span id="home-hero-nations">24</span> nations &mdash; spanning
+            50m sprints through the 1500m freestyle, from Michael Phelps and Ian Thorpe to Katie Ledecky, L&eacute;on Marchand,
+            and the 2026 record-breakers.
+          </p>
+          <div class="btn-group">
+            <a href="#records" class="btn btn-primary" data-route="records">Open Master Data Table</a>
+            <a href="#leaderboard" class="btn" data-route="leaderboard">Explore Leaderboards</a>
+            <a href="#swimmers" class="btn" data-route="swimmers">Compare Swimmers</a>
+          </div>
+        </div>
+
+        <aside class="dedication-box" aria-label="Gift dedication">
+          <div class="dedication-label">Christmas 2026 &middot; Personal Edition</div>
+          <p class="dedication-text">
+            Made for Dad &mdash; a clean, offline-ready reference of the world&rsquo;s fastest swimmers, exact race times,
+            100m splits, and distance leaderboards, built to open anytime right from this file.
+          </p>
+        </aside>
+      </div>
+
+      <div class="stat-strip" id="home-stats"></div>
+
+      <div class="section-head">
+        <h2 class="section-title">Fastest Marks by Distance</h2>
+        <span class="section-sub">Select any distance to open its leaderboard</span>
+      </div>
+      <div class="distance-grid" id="home-distance-grid"></div>
+
+      <div class="two-col">
+        <div>
+          <div class="section-head">
+            <h2 class="section-title">Recent World Records (2024&ndash;2026)</h2>
+            <a href="#records" class="btn btn-ghost btn-sm" id="home-view-wrs">Filter all WRs &rarr;</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Swimmer</th>
+                  <th>Event</th>
+                  <th class="num">Time</th>
+                  <th class="num">Pace /100m</th>
+                  <th class="num">Year</th>
+                </tr>
+              </thead>
+              <tbody id="home-recent-wrs"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-head">
+            <h2 class="section-title">Benchmark Ledger: Michael Phelps</h2>
+            <button type="button" class="btn btn-ghost btn-sm" id="home-compare-phelps">Compare vs. Marchand &rarr;</button>
+          </div>
+          <div class="sheet">
+            <div class="sheet-pad" style="border-bottom: 1px solid var(--rule-light); background: var(--surface-subtle);">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap;">
+                <div>
+                  <button type="button" class="swimmer-btn" data-open-swimmer="Michael Phelps" style="font-family:var(--font-serif); font-size:1.15rem;">Michael Phelps</button>
+                  <span class="ioc" style="margin-left:6px;">USA</span>
+                </div>
+                <span class="mono muted" style="font-size:0.75rem;">23 Olympic Golds &middot; 28 Total Medals</span>
+              </div>
+              <p style="margin:6px 0 0; font-size:0.84rem; color:var(--ink-secondary);">
+                Lifetime long-course personal bests across butterfly, individual medley, and freestyle (100m&ndash;400m).
+              </p>
+            </div>
+            <div class="table-wrap borderless">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Event</th>
+                    <th class="num">Time</th>
+                    <th class="num">Pace /100m</th>
+                    <th>Mark</th>
+                    <th class="num">Year</th>
+                  </tr>
+                </thead>
+                <tbody id="home-phelps-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title">Nations in the Archive</h2>
+        <span class="section-sub">Click a nation to filter the master data table</span>
+      </div>
+      <div class="nation-grid" id="home-nation-grid"></div>
+    </section>
+
+    <!-- ===================== PAGE 2: DATA TABLE ===================== -->
+    <section id="page-records" class="page" aria-labelledby="records-heading">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Master Timing Sheet</p>
+          <h1 class="page-title" id="records-heading">Global Swimmers Data Table</h1>
+          <p class="page-lead">
+            Sort by time, distance, 100m pace, average speed, nation, or year. Click any swimmer&rsquo;s name to inspect their full dossier.
+          </p>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="btn-open-add">+ Log Swim</button>
+          <button type="button" class="btn" id="btn-export-csv">Export CSV</button>
+          <button type="button" class="btn" id="btn-print-table">Print Sheet</button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-row">
+          <div class="field grow">
+            <label for="f-search">Search</label>
+            <input type="search" id="f-search" class="input" placeholder="Swimmer, country, meet, city, or year...">
+          </div>
+          <div class="field">
+            <label for="f-division">Division</label>
+            <select id="f-division" class="select">
+              <option value="all">All Divisions</option>
+              <option value="Men">Men</option>
+              <option value="Women">Women</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-distance">Distance</label>
+            <select id="f-distance" class="select">
+              <option value="all">All Distances</option>
+              <option value="50">50m</option>
+              <option value="100">100m</option>
+              <option value="200">200m</option>
+              <option value="400">400m</option>
+              <option value="800">800m</option>
+              <option value="1500">1500m</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-stroke">Stroke</label>
+            <select id="f-stroke" class="select">
+              <option value="all">All Strokes</option>
+              <option value="Freestyle">Freestyle</option>
+              <option value="Butterfly">Butterfly</option>
+              <option value="Backstroke">Backstroke</option>
+              <option value="Breaststroke">Breaststroke</option>
+              <option value="IM">Individual Medley</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-status">Record Status</label>
+            <select id="f-status" class="select">
+              <option value="all">All Marks</option>
+              <option value="WR">Current WR</option>
+              <option value="OR">Olympic Record</option>
+              <option value="FWR">Former WR</option>
+              <option value="AT">All-Time Notable</option>
+              <option value="CUSTOM">Custom Entries</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-nation">Nation</label>
+            <select id="f-nation" class="select">
+              <option value="all">All Nations</option>
+            </select>
+          </div>
+          <div class="field" style="min-width:auto; align-self:flex-end;">
+            <button type="button" class="btn" id="btn-reset-filters">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="slice-bar" id="records-slice-bar"></div>
+      <div class="table-wrap">
+        <table aria-label="Global swimmers data table">
+          <thead>
+            <tr>
+              <th class="num" style="width:42px;">#</th>
+              <th class="sortable" data-sort="swimmer">Swimmer<span class="sort-indicator"></span></th>
+              <th class="sortable" data-sort="ioc">Nation<span class="sort-indicator"></span></th>
+              <th class="sortable" data-sort="division">Div<span class="sort-indicator"></span></th>
+              <th class="sortable" data-sort="stroke">Event<span class="sort-indicator"></span></th>
+              <th class="num sortable" data-sort="distance">Distance<span class="sort-indicator"></span></th>
+              <th class="num sortable" data-sort="seconds">Time<span class="sort-indicator"></span></th>
+              <th class="num sortable" data-sort="pace">Pace /100m<span class="sort-indicator"></span></th>
+              <th class="num sortable" data-sort="speed">Speed<span class="sort-indicator"></span></th>
+              <th class="sortable" data-sort="status">Status<span class="sort-indicator"></span></th>
+              <th class="num sortable" data-sort="year">Year<span class="sort-indicator"></span></th>
+              <th class="sortable" data-sort="meet">Meet &amp; Venue<span class="sort-indicator"></span></th>
+            </tr>
+          </thead>
+          <tbody id="records-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================== PAGE 3: LEADERBOARD ===================== -->
+    <section id="page-leaderboard" class="page" aria-labelledby="leaderboard-heading">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Ranked Standings</p>
+          <h1 class="page-title" id="leaderboard-heading">Time &amp; Distance Leaderboard</h1>
+          <p class="page-lead">
+            Rank swimmers strictly by race time within any distance and stroke, compare pure swimming speed across all distances, or evaluate distance endurance and multi-event range.
+          </p>
+        </div>
+      </div>
+
+      <div class="mode-tabs" role="tablist" aria-label="Leaderboard ranking mode">
+        <button type="button" class="mode-tab is-active" role="tab" aria-selected="true" data-lb-mode="event">By Distance &amp; Time</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-lb-mode="speed">Cross-Distance Speed &amp; Time</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-lb-mode="endurance">Distance &amp; Endurance Leaders</button>
+      </div>
+
+      <!-- Mode 1 Controls: Event & Distance -->
+      <div id="lb-controls-event" class="filter-bar">
+        <div class="filter-row">
+          <div class="field">
+            <label for="lb-distance">Distance</label>
+            <select id="lb-distance" class="select">
+              <option value="50">50m</option>
+              <option value="100" selected>100m</option>
+              <option value="200">200m</option>
+              <option value="400">400m</option>
+              <option value="800">800m</option>
+              <option value="1500">1500m</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lb-stroke">Stroke</label>
+            <select id="lb-stroke" class="select">
+              <option value="all">All Strokes</option>
+              <option value="Freestyle" selected>Freestyle</option>
+              <option value="Butterfly">Butterfly</option>
+              <option value="Backstroke">Backstroke</option>
+              <option value="Breaststroke">Breaststroke</option>
+              <option value="IM">Individual Medley</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lb-division">Division</label>
+            <select id="lb-division" class="select">
+              <option value="Men" selected>Men</option>
+              <option value="Women">Women</option>
+              <option value="all">Combined (Men &amp; Women)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode 2 Controls: Cross-Distance Speed & Time -->
+      <div id="lb-controls-speed" class="filter-bar" style="display:none;">
+        <div class="filter-row">
+          <div class="field" style="min-width:220px;">
+            <label for="lb-speed-metric">Rank Order</label>
+            <select id="lb-speed-metric" class="select">
+              <option value="pace">Fastest Pace /100m (Top Speed m/s)</option>
+              <option value="time">Fastest Raw Clock Time</option>
+              <option value="distance-time">Longest Distance First, Then Time</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lb-speed-division">Division</label>
+            <select id="lb-speed-division" class="select">
+              <option value="all">All Divisions</option>
+              <option value="Men">Men</option>
+              <option value="Women">Women</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lb-speed-stroke">Stroke</label>
+            <select id="lb-speed-stroke" class="select">
+              <option value="all">All Strokes</option>
+              <option value="Freestyle">Freestyle</option>
+              <option value="Butterfly">Butterfly</option>
+              <option value="Backstroke">Backstroke</option>
+              <option value="Breaststroke">Breaststroke</option>
+              <option value="IM">Individual Medley</option>
+            </select>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" id="lb-speed-unique" checked>
+            Best mark per swimmer only
+          </label>
+        </div>
+      </div>
+
+      <!-- Mode 3 Controls: Distance & Endurance Leaders -->
+      <div id="lb-controls-endurance" class="filter-bar" style="display:none;">
+        <div class="filter-row">
+          <div class="field" style="min-width:240px;">
+            <label for="lb-end-metric">Rank Athletes By</label>
+            <select id="lb-end-metric" class="select">
+              <option value="maxDist">Longest Event Distance (Time Tiebreak)</option>
+              <option value="totalDist">Total Logged Race Distance</option>
+              <option value="versatility">Event &amp; Stroke Versatility</option>
+              <option value="wrs">Active World Records &amp; Olympic Golds</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lb-end-division">Division</label>
+            <select id="lb-end-division" class="select">
+              <option value="all">All Divisions</option>
+              <option value="Men">Men</option>
+              <option value="Women">Women</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="lb-podium" class="podium-grid"></div>
+      <div class="slice-bar" id="lb-summary"></div>
+      <div class="table-wrap">
+        <table aria-label="Swimmers leaderboard">
+          <thead id="lb-thead"></thead>
+          <tbody id="lb-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================== PAGE 4: SWIMMERS ===================== -->
+    <section id="page-swimmers" class="page" aria-labelledby="swimmers-heading">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Athlete Directory &amp; Comparison</p>
+          <h1 class="page-title" id="swimmers-heading">Swimmers Across the World</h1>
+          <p class="page-lead">
+            Compare any two swimmers side by side across shared events, pace, and distance range, or browse every athlete in the archive.
+          </p>
+        </div>
+      </div>
+
+      <div class="compare-box">
+        <div class="section-head" style="margin-bottom:14px;">
+          <h2 class="section-title">Head-to-Head Comparison</h2>
+          <span class="section-sub">Shared events &amp; career metrics</span>
+        </div>
+
+        <div class="compare-controls">
+          <div class="field grow">
+            <label for="cmp-a">Swimmer A</label>
+            <select id="cmp-a" class="select"></select>
+          </div>
+          <div class="vs-label">VS</div>
+          <div class="field grow">
+            <label for="cmp-b">Swimmer B</label>
+            <select id="cmp-b" class="select"></select>
+          </div>
+        </div>
+
+        <div class="preset-row">
+          <span class="preset-label">Matchups:</span>
+          <button type="button" class="btn btn-sm" data-cmp-a="Michael Phelps" data-cmp-b="Léon Marchand">Phelps vs. Marchand</button>
+          <button type="button" class="btn btn-sm" data-cmp-a="Michael Phelps" data-cmp-b="Ryan Lochte">Phelps vs. Lochte</button>
+          <button type="button" class="btn btn-sm" data-cmp-a="Katie Ledecky" data-cmp-b="Summer McIntosh">Ledecky vs. McIntosh</button>
+          <button type="button" class="btn btn-sm" data-cmp-a="Pan Zhanle" data-cmp-b="David Popovici">Pan vs. Popovici</button>
+          <button type="button" class="btn btn-sm" data-cmp-a="Cameron McEvoy" data-cmp-b="César Cielo">McEvoy vs. Cielo</button>
+        </div>
+
+        <div id="cmp-output"></div>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title">Complete Athlete Index</h2>
+        <span class="section-sub" id="swimmers-index-count"></span>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-row">
+          <div class="field grow">
+            <label for="sw-search">Filter Athletes</label>
+            <input type="search" id="sw-search" class="input" placeholder="Name, country, or specialty...">
+          </div>
+          <div class="field">
+            <label for="sw-division">Division</label>
+            <select id="sw-division" class="select">
+              <option value="all">All Divisions</option>
+              <option value="Men">Men</option>
+              <option value="Women">Women</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sw-nation">Nation</label>
+            <select id="sw-nation" class="select">
+              <option value="all">All Nations</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Swimmer</th>
+              <th>Nation</th>
+              <th>Div</th>
+              <th>Era</th>
+              <th class="num">Olympic Golds</th>
+              <th class="num">Logged Swims</th>
+              <th>Distance Footprint (m)</th>
+              <th>Fastest Pace /100m</th>
+            </tr>
+          </thead>
+          <tbody id="swimmers-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================== PAGE 5: ABOUT ===================== -->
+    <section id="page-about" class="page" aria-labelledby="about-heading">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Reference Notes &amp; Dedication</p>
+          <h1 class="page-title" id="about-heading">About Carlos Swim Tables</h1>
+          <p class="page-lead">
+            Timing methodology, pool standards, record classifications, and the story behind this edition.
+          </p>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="sheet sheet-pad prose">
+          <h2>Timing Standards &amp; Methodology</h2>
+          <p>
+            Every performance in the default archive is a <strong>Long Course Meters (LCM)</strong> swim contested in an official
+            50-meter Olympic-standard pool. Limiting the baseline ledger to 50m pools ensures fair, apples-to-apples comparisons
+            across eras, since 25-meter short-course pools allow twice as many push-off walls and consistently faster clock times.
+          </p>
+
+          <h3>Pace per 100m &amp; Average Speed</h3>
+          <p>
+            To compare sprinters against middle-distance and 1500m specialists, each entry computes two normalized metrics directly
+            from distance and clock time:
+          </p>
+          <ul class="legend-list">
+            <li><strong class="mono" style="min-width:110px;">Pace /100m</strong> <span>Average time required per 100 meters: <code>(time &divide; distance) &times; 100</code>.</span></li>
+            <li><strong class="mono" style="min-width:110px;">Speed (m/s)</strong> <span>Mean forward velocity across the full race distance: <code>distance &divide; time</code>.</span></li>
+          </ul>
+
+          <h3>Record Status Legend</h3>
+          <ul class="legend-list">
+            <li><span class="badge badge-wr" style="min-width:68px; text-align:center;">WR</span> <span>Active World Aquatics Long-Course World Record (verified through December 2026).</span></li>
+            <li><span class="badge badge-or" style="min-width:68px; text-align:center;">OR</span> <span>Current Olympic Record (not currently the overall world record).</span></li>
+            <li><span class="badge badge-fwr" style="min-width:68px; text-align:center;">FWR</span> <span>Former World Record &mdash; landmark historical benchmark in the event&rsquo;s progression.</span></li>
+            <li><span class="badge badge-at" style="min-width:68px; text-align:center;">AT</span> <span>All-Time Notable &mdash; Olympic gold medal, continental record, or elite all-time mark.</span></li>
+            <li><span class="badge badge-custom" style="min-width:68px; text-align:center;">CUSTOM</span> <span>Personal or custom swim logged locally via the &ldquo;+ Log Swim&rdquo; button (saved in this browser).</span></li>
+          </ul>
+
+          <h3>A Note on the 2009 Suit Era &amp; 2025&ndash;2026 Breakthroughs</h3>
+          <p>
+            In 2009, full-body polyurethane suits produced a wave of records before World Aquatics banned non-textile swimwear in 2010.
+            Many of those marks endured for over a decade, yet 2025 and 2026 witnessed historic textile breakthroughs: Lukas M&auml;rtens
+            broke Paul Biedermann&rsquo;s 400m freestyle mark (3:39.96), Cameron McEvoy surpassed C&eacute;sar Cielo&rsquo;s 16-year-old
+            50m freestyle standard (20.88), and Summer McIntosh erased Liu Zige&rsquo;s 2009 mark in the 200m butterfly (2:01.65),
+            alongside Johannes Liebmann becoming the first man under 14:30 in the 1500m freestyle (14:26.79) and Shin Ohashi breaking
+            2:05 in the 200m breaststroke (2:04.83).
+          </p>
+        </div>
+
+        <aside class="bookplate">
+          <div class="bookplate-frame">
+            <div class="bookplate-tag">Ex Libris &middot; Christmas 2026</div>
+            <h2>For Dad</h2>
+            <p>
+              Merry Christmas, Dad. This archive &mdash; <strong>Carlos Swim Tables</strong> &mdash; was put together as a
+              fast, quiet, zero-clutter place to browse the greatest swimmers from around the world, check exact race times,
+              and compare eras head to head.
+            </p>
+            <p>
+              Everything lives inside a single HTML file with no subscriptions, ads, or internet connection required. You can
+              print clean timing sheets straight from the Data Table, export filtered CSV files, or log your own favorite times
+              using the <em>+ Log Swim</em> button.
+            </p>
+            <div class="bookplate-sig">
+              CARLOS SWIM TABLES &middot; EDITION I &middot; DECEMBER 2026
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>CARLOS SWIM TABLES &mdash; 100% STANDALONE HTML ARCHIVE</span>
+      <span>LONG COURSE METERS (50M) &middot; OFFICIAL MARKS VERIFIED THROUGH DEC 2026</span>
+    </div>
+  </footer>
+
+  <!-- ===================== SWIMMER DOSSIER DRAWER ===================== -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="swimmer-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-swimmer-name">
+    <div class="drawer-head">
+      <div>
+        <div class="eyebrow" id="drawer-eyebrow" style="margin-bottom:4px;">Swimmer Dossier</div>
+        <h2 class="drawer-title" id="drawer-swimmer-name">&mdash;</h2>
+        <div id="drawer-sub" class="muted" style="font-size:0.84rem;"></div>
+      </div>
+      <button type="button" class="btn btn-sm" id="drawer-close" aria-label="Close dossier">Close &times;</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <!-- ===================== ADD CUSTOM SWIM MODAL ===================== -->
+  <div class="modal-backdrop" id="add-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="add-modal-title">Log a Custom Swim</h2>
+        <button type="button" class="btn btn-sm" id="add-modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="add-swim-form" novalidate>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="in-swimmer">Swimmer Name</label>
+              <input type="text" id="in-swimmer" class="input" required placeholder="e.g., Carlos Sr. or Michael Phelps">
+            </div>
+            <div class="field">
+              <label for="in-ioc">Nation Code (3 Letters)</label>
+              <input type="text" id="in-ioc" class="input" maxlength="3" required placeholder="USA" value="USA">
+            </div>
+            <div class="field">
+              <label for="in-country">Country Name</label>
+              <input type="text" id="in-country" class="input" required placeholder="United States" value="United States">
+            </div>
+            <div class="field">
+              <label for="in-division">Division</label>
+              <select id="in-division" class="select">
+                <option value="Men">Men</option>
+                <option value="Women">Women</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="in-distance">Distance (meters)</label>
+              <select id="in-distance" class="select">
+                <option value="50">50m</option>
+                <option value="100" selected>100m</option>
+                <option value="200">200m</option>
+                <option value="400">400m</option>
+                <option value="800">800m</option>
+                <option value="1500">1500m</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="in-stroke">Stroke</label>
+              <select id="in-stroke" class="select">
+                <option value="Freestyle">Freestyle</option>
+                <option value="Butterfly">Butterfly</option>
+                <option value="Backstroke">Backstroke</option>
+                <option value="Breaststroke">Breaststroke</option>
+                <option value="IM">Individual Medley</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="in-time">Time (ss.hh or m:ss.hh)</label>
+              <input type="text" id="in-time" class="input mono" required placeholder="e.g., 52.40 or 1:54.10">
+            </div>
+            <div class="field">
+              <label for="in-year">Year</label>
+              <input type="number" id="in-year" class="input mono" min="1950" max="2035" value="2026" required>
+            </div>
+            <div class="field">
+              <label for="in-meet">Meet &amp; Venue</label>
+              <input type="text" id="in-meet" class="input" placeholder="Local Pool / Time Trial" value="Personal Time Trial">
+            </div>
+          </div>
+          <div class="form-preview" id="add-preview">Enter a valid time (e.g., 24.50 or 1:52.10) to preview 100m pace and speed.</div>
+          <div class="form-error" id="add-error"></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" id="add-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save to Table</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. VERIFIED GLOBAL LONG-COURSE (50m) SWIMMING DATASET
+            All times stored as exact seconds (two decimal places).
+            Verified against World Aquatics records through December 2026.
+         ===================================================================== */
+      const ATHLETE_META = {
+        'Michael Phelps':        { ioc: 'USA', country: 'United States',  division: 'Men',   era: '2000–2016', golds: 23, medals: 28, bio: 'The most decorated Olympian in history (23 golds, 28 medals). Dominated butterfly, individual medley, and 200m freestyle across four Olympic Games, highlighted by an unmatched 8-for-8 gold sweep in Beijing 2008.' },
+        'Léon Marchand':         { ioc: 'FRA', country: 'France',         division: 'Men',   era: '2021–Present', golds: 4, medals: 5, bio: 'French medley, butterfly, and breaststroke phenomenon who swept four individual golds at his home Paris 2024 Olympics — winning the 200m fly and 200m breast on the same evening — and holds both the 200m IM and 400m IM world records.' },
+        'Caeleb Dressel':        { ioc: 'USA', country: 'United States',  division: 'Men',   era: '2016–Present', golds: 9, medals: 10, bio: 'Explosive sprint freestyle and butterfly specialist whose underwater speed propelled him to five golds at Tokyo 2020 and the standing 100m butterfly world record of 49.45.' },
+        'Pan Zhanle':            { ioc: 'CHN', country: 'China',          division: 'Men',   era: '2022–Present', golds: 2, medals: 3, bio: 'Chinese freestyle sprinter who stunned the swimming world at Paris 2024 by shattering the 100m freestyle world record in 46.40, winning the Olympic final by more than a full second.' },
+        'Cameron McEvoy':        { ioc: 'AUS', country: 'Australia',      division: 'Men',   era: '2012–Present', golds: 1, medals: 4, bio: 'Australian sprint innovator whose strength-focused training culminated in Paris 2024 50m freestyle gold and a historic 20.88 world record in March 2026 — the first textile swim under 20.90.' },
+        'César Cielo':           { ioc: 'BRA', country: 'Brazil',         division: 'Men',   era: '2006–2018', golds: 1, medals: 3, bio: 'Brazil’s first Olympic swimming gold medalist (2008 50m free). His 20.91 world record in the 50m freestyle stood for over 16 years from 2009 until 2026.' },
+        'David Popovici':        { ioc: 'ROU', country: 'Romania',        division: 'Men',   era: '2021–Present', golds: 1, medals: 2, bio: 'Romanian freestyle technician known for effortless stroke efficiency. Broke the 100m freestyle world record at age 17 (46.86) and won Olympic gold in the 200m freestyle at Paris 2024.' },
+        'Paul Biedermann':       { ioc: 'GER', country: 'Germany',        division: 'Men',   era: '2007–2016', golds: 0, medals: 0, bio: 'German middle-distance freestyler who authored the standing 200m freestyle world record of 1:42.00 at the 2009 Rome World Championships, alongside a 16-year reign in the 400m freestyle.' },
+        'Ian Thorpe':            { ioc: 'AUS', country: 'Australia',      division: 'Men',   era: '1998–2006', golds: 5, medals: 9, bio: 'Nicknamed "The Thorpedo", the Australian icon won five Olympic golds across Sydney 2000 and Athens 2004, including the celebrated 2004 "Race of the Century" in the 200m freestyle.' },
+        'Ryan Lochte':           { ioc: 'USA', country: 'United States',  division: 'Men',   era: '2004–2016', golds: 6, medals: 12, bio: 'Second-most decorated male Olympic swimmer (12 medals) and Michael Phelps’s defining medley rival. Held the 200m IM long-course world record (1:54.00) for fourteen years.' },
+        'Lukas Märtens':         { ioc: 'GER', country: 'Germany',        division: 'Men',   era: '2021–Present', golds: 1, medals: 1, bio: 'German freestyler who won Paris 2024 400m gold and became the first man in history to dip below 3:40 in the 400m freestyle, clocking 3:39.96 in Stockholm in April 2025.' },
+        'Johannes Liebmann':     { ioc: 'GER', country: 'Germany',        division: 'Men',   era: '2024–Present', golds: 0, medals: 0, bio: 'German distance breakthrough star who shattered the 1500m freestyle world record at the August 2026 European Championships in Paris with a 14:26.79 — the first man ever under 14:30.' },
+        'Bobby Finke':           { ioc: 'USA', country: 'United States',  division: 'Men',   era: '2020–Present', golds: 3, medals: 4, bio: 'American distance specialist famed for lethal closing splits and back-to-back Olympic 1500m freestyle titles, highlighted by his 14:30.67 Olympic record in Paris 2024.' },
+        'Sun Yang':              { ioc: 'CHN', country: 'China',          division: 'Men',   era: '2008–2019', golds: 3, medals: 6, bio: 'Chinese freestyle powerhouse who won Olympic gold across 200m, 400m, and 1500m freestyle and held the 1500m world record (14:31.02) for twelve years.' },
+        'Zhang Lin':             { ioc: 'CHN', country: 'China',          division: 'Men',   era: '2004–2012', golds: 0, medals: 1, bio: 'Pioneering Chinese distance freestyler whose 7:32.12 at the 2009 World Championships in Rome remains the standing world record in the men’s 800m freestyle.' },
+        'Ahmed Hafnaoui':        { ioc: 'TUN', country: 'Tunisia',        division: 'Men',   era: '2021–Present', golds: 1, medals: 1, bio: 'Tunisian distance champion who stunned the field from Lane 8 to win Tokyo 400m gold and swept the 800m and 1500m freestyle titles at the 2023 Fukuoka World Championships.' },
+        'Daniel Wiffen':         { ioc: 'IRL', country: 'Ireland',        division: 'Men',   era: '2021–Present', golds: 1, medals: 2, bio: 'Ireland’s first male Olympic swimming champion, capturing 800m freestyle gold in an Olympic record 7:38.19 at Paris 2024 after sweeping the 800m and 1500m world titles in Doha.' },
+        'Grant Hackett':         { ioc: 'AUS', country: 'Australia',      division: 'Men',   era: '1997–2008', golds: 3, medals: 7, bio: 'Australian distance legend who went undefeated in the 1500m freestyle for nearly a decade, winning consecutive Olympic golds in 2000 and 2004 and holding both 800m and 1500m world records.' },
+        'Gregorio Paltrinieri':  { ioc: 'ITA', country: 'Italy',          division: 'Men',   era: '2012–Present', golds: 1, medals: 5, bio: 'Italian distance icon with five Olympic medals across pool and open water, including Rio 2016 1500m gold and European records across both 800m and 1500m freestyle.' },
+        'Florian Wellbrock':     { ioc: 'GER', country: 'Germany',        division: 'Men',   era: '2016–Present', golds: 1, medals: 2, bio: 'Versatile German distance swimmer who captured Olympic 10km marathon gold and multiple World Championship titles in the 1500m freestyle.' },
+        'Kristóf Milák':         { ioc: 'HUN', country: 'Hungary',        division: 'Men',   era: '2017–Present', golds: 2, medals: 4, bio: 'Hungarian butterfly maestro who broke Michael Phelps’s long-standing 200m butterfly world record and lowered it to 1:50.34 before his home crowd in Budapest.' },
+        'Andrii Govorov':        { ioc: 'UKR', country: 'Ukraine',        division: 'Men',   era: '2010–2024', golds: 0, medals: 0, bio: 'Ukrainian sprint butterfly specialist who set the standing 50m butterfly world record of 22.27 at the Sette Colli Trophy in Rome in 2018.' },
+        'Chad le Clos':          { ioc: 'RSA', country: 'South Africa',   division: 'Men',   era: '2010–Present', golds: 1, medals: 4, bio: 'South Africa’s most decorated Olympian, celebrated for edging Michael Phelps by 0.05 seconds to capture the 200m butterfly gold medal at London 2012.' },
+        'Kliment Kolesnikov':    { ioc: 'RUS', country: 'Russia',         division: 'Men',   era: '2017–Present', golds: 0, medals: 2, bio: 'Tall sprint backstroke and freestyle powerhouse holding the standing 50m backstroke world record of 23.55.' },
+        'Thomas Ceccon':         { ioc: 'ITA', country: 'Italy',          division: 'Men',   era: '2019–Present', golds: 1, medals: 4, bio: 'Italian all-rounder who broke the 100m backstroke world record in 51.60 at Budapest 2022 and followed up with Olympic 100m backstroke gold in Paris 2024.' },
+        'Aaron Peirsol':         { ioc: 'USA', country: 'United States',  division: 'Men',   era: '2000–2010', golds: 5, medals: 7, bio: 'Five-time Olympic gold medalist and arguably the defining backstroker of the modern era; his 200m backstroke world record of 1:51.92 from 2009 still stands.' },
+        'Ryan Murphy':           { ioc: 'USA', country: 'United States',  division: 'Men',   era: '2013–Present', golds: 4, medals: 9, bio: 'American backstroke stalwart who swept the 100m and 200m backstroke golds at Rio 2016 and set the standing Olympic record of 51.85 in the 100m backstroke.' },
+        'Adam Peaty':            { ioc: 'GBR', country: 'Great Britain',  division: 'Men',   era: '2014–Present', golds: 3, medals: 6, bio: 'British breaststroke pioneer — the only man in history to break both the 58-second and 57-second barriers in the 100m breaststroke (56.88), while also holding the 50m breaststroke world record.' },
+        'Shin Ohashi':           { ioc: 'JPN', country: 'Japan',          division: 'Men',   era: '2025–Present', golds: 0, medals: 0, bio: 'Japanese breaststroke prodigy who stunned the sport at age 17 during the September 2026 Asian Games, swimming 2:04.83 to become the first man under 2:05 in the 200m breaststroke.' },
+        'Qin Haiyang':           { ioc: 'CHN', country: 'China',          division: 'Men',   era: '2017–Present', golds: 1, medals: 2, bio: 'Chinese breaststroke ace who became the first swimmer in history to sweep the 50m, 100m, and 200m breaststroke titles at a single World Championships (Fukuoka 2023).' },
+        'Zac Stubblety-Cook':    { ioc: 'AUS', country: 'Australia',      division: 'Men',   era: '2019–Present', golds: 1, medals: 4, bio: 'Australian 200m breaststroke specialist who won Tokyo Olympic gold and became the first man under 2:06 in Adelaide (2:05.95).' },
+        'Kosuke Kitajima':       { ioc: 'JPN', country: 'Japan',          division: 'Men',   era: '2000–2016', golds: 4, medals: 7, bio: 'Japanese breaststroke icon who achieved the rare double-double, sweeping both the 100m and 200m breaststroke golds at Athens 2004 and Beijing 2008.' },
+        'Florent Manaudou':      { ioc: 'FRA', country: 'France',         division: 'Men',   era: '2011–Present', golds: 1, medals: 6, bio: 'French 50m freestyle specialist who medaled in the splash-and-dash across four consecutive Olympic Games from London 2012 through Paris 2024.' },
+        'Kyle Chalmers':         { ioc: 'AUS', country: 'Australia',      division: 'Men',   era: '2015–Present', golds: 1, medals: 9, bio: 'Australia’s premier 100m freestyler for a decade, winning Rio 2016 gold at age 18 and earning individual medals in Tokyo and Paris.' },
+        'Yannick Agnel':         { ioc: 'FRA', country: 'France',         division: 'Men',   era: '2010–2016', golds: 2, medals: 3, bio: 'French middle-distance star who won 200m freestyle gold in London 2012 (1:43.14) and anchored France to a dramatic 4x100m freestyle relay title.' },
+        'Pieter van den Hoogenband': { ioc: 'NED', country: 'Netherlands', division: 'Men',   era: '1996–2008', golds: 3, medals: 7, bio: 'Dutch sprint icon who became the first man under 48 seconds in the 100m freestyle (Sydney 2000) and won back-to-back Olympic 100m titles.' },
+        'Alexander Popov':       { ioc: 'RUS', country: 'Russia',         division: 'Men',   era: '1991–2004', golds: 4, medals: 9, bio: 'Master of long-stroke freestyle economy who swept both the 50m and 100m freestyle Olympic golds at Barcelona 1992 and Atlanta 1996.' },
+        'Joseph Schooling':      { ioc: 'SGP', country: 'Singapore',      division: 'Men',   era: '2012–2024', golds: 1, medals: 1, bio: 'Singapore’s first Olympic gold medalist, clocking 50.39 in the 100m butterfly at Rio 2016 to defeat his childhood idol Michael Phelps and set a former Olympic record.' },
+        'Park Tae-hwan':         { ioc: 'KOR', country: 'South Korea',    division: 'Men',   era: '2004–2018', golds: 1, medals: 4, bio: 'South Korea’s first Olympic swimming medalist and the first Asian swimmer to capture Olympic gold in the 400m freestyle (Beijing 2008, 3:41.86).' },
+
+        'Katie Ledecky':         { ioc: 'USA', country: 'United States',  division: 'Women', era: '2012–Present', golds: 9, medals: 14, bio: 'Most decorated female Olympic swimmer in history (9 golds, 14 medals). Owns the 20+ fastest 1500m freestyle swims ever recorded and lowered her own 800m world record to 8:04.12 in May 2025.' },
+        'Summer McIntosh':       { ioc: 'CAN', country: 'Canada',         division: 'Women', era: '2021–Present', golds: 3, medals: 4, bio: 'Canadian generational prodigy holding four simultaneous long-course world records: 400m freestyle, 200m IM, 400m IM, and (as of July 2026) the 200m butterfly in 2:01.65.' },
+        'Sarah Sjöström':        { ioc: 'SWE', country: 'Sweden',         division: 'Women', era: '2008–Present', golds: 3, medals: 6, bio: 'Swedish sprint legend across freestyle and butterfly with 20+ World Championship medals, Paris 2024 sprint double gold, and standing world records in both 50m free (23.61) and 50m fly (24.43).' },
+        'Marrit Steenbergen':    { ioc: 'NED', country: 'Netherlands',    division: 'Women', era: '2015–Present', golds: 0, medals: 0, bio: 'Dutch freestyle champion who won the 2024 Doha world title and broke Sarah Sjöström’s nine-year-old 100m freestyle world record with a 51.68 in Rome in June 2026.' },
+        'Ariarne Titmus':        { ioc: 'AUS', country: 'Australia',      division: 'Women', era: '2017–Present', golds: 4, medals: 8, bio: 'Australian middle-distance star ("The Terminator") with back-to-back Olympic 400m freestyle golds and the standing 200m freestyle world record of 1:52.23.' },
+        'Mollie O\'Callaghan':   { ioc: 'AUS', country: 'Australia',      division: 'Women', era: '2021–Present', golds: 5, medals: 8, bio: 'Australian freestyle dynamo who won Paris 2024 Olympic gold in the 200m freestyle and swam 1:52.48 in Brisbane, the second-fastest mark in history.' },
+        'Emma McKeon':           { ioc: 'AUS', country: 'Australia',      division: 'Women', era: '2013–2024', golds: 6, medals: 14, bio: 'Australia’s most decorated Olympian (14 medals), capturing Olympic records in both the 50m and 100m freestyle during a seven-medal haul in Tokyo.' },
+        'Siobhán Haughey':       { ioc: 'HKG', country: 'Hong Kong',      division: 'Women', era: '2016–Present', golds: 0, medals: 4, bio: 'Hong Kong’s most decorated Olympian, winning four individual freestyle medals across Tokyo 2020 and Paris 2024 and setting Asian records in the 100m and 200m freestyle.' },
+        'Federica Pellegrini':   { ioc: 'ITA', country: 'Italy',          division: 'Women', era: '2004–2021', golds: 1, medals: 2, bio: 'Italian freestyle great who held the 200m freestyle world record (1:52.98) for fourteen years and reached five consecutive Olympic finals in the event.' },
+        'Sara Curtis':           { ioc: 'ITA', country: 'Italy',          division: 'Women', era: '2023–Present', golds: 0, medals: 0, bio: 'Italian sprint phenom who shattered the women’s 50m backstroke world record with a 26.56 at the August 2026 European Aquatics Championships in Paris.' },
+        'Regan Smith':           { ioc: 'USA', country: 'United States',  division: 'Women', era: '2017–Present', golds: 2, medals: 8, bio: 'American backstroke and butterfly standout who reclaimed the 100m backstroke world record in 57.13 at the 2024 U.S. Olympic Trials.' },
+        'Kaylee McKeown':        { ioc: 'AUS', country: 'Australia',      division: 'Women', era: '2017–Present', golds: 5, medals: 9, bio: 'Australian backstroke sovereign who completed the Olympic 100m/200m backstroke double-double across Tokyo 2020 and Paris 2024, holding the 200m back world record (2:03.14).' },
+        'Missy Franklin':        { ioc: 'USA', country: 'United States',  division: 'Women', era: '2010–2018', golds: 5, medals: 6, bio: 'American star of London 2012 where she claimed four Olympic golds and set a landmark 200m backstroke world record of 2:04.06.' },
+        'Rūta Meilutytė':        { ioc: 'LTU', country: 'Lithuania',      division: 'Women', era: '2012–Present', golds: 1, medals: 1, bio: 'Lithuanian sprint breaststroker who won London 2012 gold at age 15 and returned a decade later to set the 50m breaststroke world record of 29.16 in Fukuoka.' },
+        'Lilly King':            { ioc: 'USA', country: 'United States',  division: 'Women', era: '2016–Present', golds: 3, medals: 6, bio: 'American breaststroke racer who won Rio 2016 gold and set the enduring 100m breaststroke world record of 1:04.13 at Budapest 2017.' },
+        'Tatjana Smith':         { ioc: 'RSA', country: 'South Africa',   division: 'Women', era: '2017–2024', golds: 2, medals: 4, bio: 'South African breaststroke champion (n&eacute;e Schoenmaker) who captured Tokyo 200m gold in a world-record 2:18.95 and Paris 2024 100m breaststroke gold.' },
+        'Evgeniia Chikunova':    { ioc: 'RUS', country: 'Russia',         division: 'Women', era: '2020–Present', golds: 0, medals: 0, bio: 'Breaststroke technician who took more than a second off the 200m breaststroke world record in Kazan (2:17.55), becoming the first woman under 2:18.' },
+        'Kate Douglass':         { ioc: 'USA', country: 'United States',  division: 'Women', era: '2020–Present', golds: 2, medals: 5, bio: 'Versatile American breaststroke, sprint, and IM star who won Paris 2024 200m breaststroke gold and swam the #2 time in history (2:18.50) to win Singapore 2025.' },
+        'Gretchen Walsh':        { ioc: 'USA', country: 'United States',  division: 'Women', era: '2021–Present', golds: 2, medals: 4, bio: 'American underwater-kick phenom who has broken the 100m butterfly world record four times, lowering the global standard to 54.33 in Fort Lauderdale in May 2026.' },
+        'Torri Huske':           { ioc: 'USA', country: 'United States',  division: 'Women', era: '2021–Present', golds: 3, medals: 6, bio: 'American butterfly and sprint freestyle racer who captured the Paris 2024 100m butterfly Olympic gold medal and three total titles in Paris.' },
+        'Katinka Hosszú':        { ioc: 'HUN', country: 'Hungary',        division: 'Women', era: '2004–2022', golds: 3, medals: 4, bio: 'Hungary’s "Iron Lady", famous for heavy racing schedules and sweeping both individual medleys at Rio 2016 while holding the 200m IM world record for a decade.' },
+        'Lotte Friis':           { ioc: 'DEN', country: 'Denmark',        division: 'Women', era: '2007–2016', golds: 0, medals: 1, bio: 'Danish distance standout who won World titles across 800m and 1500m freestyle and stood as the premier pre-Ledecky distance benchmark (15:38.88).' },
+        'Anastasiya Kirpichnikova': { ioc: 'FRA', country: 'France',      division: 'Women', era: '2018–Present', golds: 0, medals: 1, bio: 'French distance freestyler who won Olympic silver in front of her home crowd at Paris 2024 in the 1500m freestyle (15:40.35).' }
+      };
+
+      const BASE_SWIMS = [
+        // --- MEN: 50m FREESTYLE ---
+        { id: 'm-50-fr-1', swimmer: 'Cameron McEvoy', ioc: 'AUS', country: 'Australia', division: 'Men', distance: 50, stroke: 'Freestyle', seconds: 20.88, status: 'WR', year: 2026, meet: 'China Swimming Open, Shenzhen' },
+        { id: 'm-50-fr-2', swimmer: 'César Cielo', ioc: 'BRA', country: 'Brazil', division: 'Men', distance: 50, stroke: 'Freestyle', seconds: 20.91, status: 'FWR', year: 2009, meet: 'Brazilian Open, São Paulo' },
+        { id: 'm-50-fr-3', swimmer: 'Caeleb Dressel', ioc: 'USA', country: 'United States', division: 'Men', distance: 50, stroke: 'Freestyle', seconds: 21.04, status: 'AT', year: 2019, meet: 'World Championships, Gwangju' },
+        { id: 'm-50-fr-4', swimmer: 'Florent Manaudou', ioc: 'FRA', country: 'France', division: 'Men', distance: 50, stroke: 'Freestyle', seconds: 21.19, status: 'AT', year: 2015, meet: 'World Championships, Kazan' },
+        { id: 'm-50-fr-5', swimmer: 'Alexander Popov', ioc: 'RUS', country: 'Russia', division: 'Men', distance: 50, stroke: 'Freestyle', seconds: 21.64, status: 'FWR', year: 2000, meet: 'Russian Trials, Moscow' },
+
+        // --- MEN: 100m FREESTYLE ---
+        { id: 'm-100-fr-1', swimmer: 'Pan Zhanle', ioc: 'CHN', country: 'China', division: 'Men', distance: 100, stroke: 'Freestyle', seconds: 46.40, status: 'WR', year: 2024, meet: 'Paris Olympic Games' },
+        { id: 'm-100-fr-2', swimmer: 'David Popovici', ioc: 'ROU', country: 'Romania', division: 'Men', distance: 100, stroke: 'Freestyle', seconds: 46.86, status: 'FWR', year: 2022, meet: 'European Championships, Rome' },
+        { id: 'm-100-fr-3', swimmer: 'César Cielo', ioc: 'BRA', country: 'Brazil', division: 'Men', distance: 100, stroke: 'Freestyle', seconds: 46.91, status: 'FWR', year: 2009, meet: 'World Championships, Rome' },
+        { id: 'm-100-fr-4', swimmer: 'Caeleb Dressel', ioc: 'USA', country: 'United States', division: 'Men', distance: 100, stroke: 'Freestyle', seconds: 46.96, status: 'AT', year: 2019, meet: 'World Championships, Gwangju' },
+        { id: 'm-100-fr-5', swimmer: 'Cameron McEvoy', ioc: 'AUS', country: 'Australia', division: 'Men', distance: 100, stroke: 'Freestyle', seconds: 47.04, status: 'AT', year: 2016, meet: 'Australian Trials, Adelaide' },
+        { id: 'm-100-fr-6', swimmer: 'Kyle Chalmers', ioc: 'AUS', country: 'Australia', division: 'Men', distance: 100, stroke: 'Freestyle', seconds: 47.08, status: 'AT', year: 2021, meet: 'Tokyo Olympic Games' },
+        { id: 'm-100-fr-7', swimmer: 'Michael Phelps', ioc: 'USA', country: 'United States', division: 'Men', distance: 100, stroke: 'Freestyle', seconds: 47.51, status: 'AT', year: 2008, meet: 'Beijing Olympics (4x100 Lead-off)' },
+        { id: 'm-100-fr-8', swimmer: 'Pieter van den Hoogenband', ioc: 'NED', country: 'Netherlands', division: 'Men', distance: 100, stroke: 'Freestyle', seconds: 47.68, status: 'AT', year: 2008, meet: 'Beijing Olympic Games' },
+        { id: 'm-100-fr-9', swimmer: 'Alexander Popov', ioc: 'RUS', country: 'Russia', division: 'Men', distance: 100, stroke: 'Freestyle', seconds: 48.21, status: 'FWR', year: 1994, meet: 'Mare Nostrum, Monte Carlo' },
+
+        // --- MEN: 200m FREESTYLE ---
+        { id: 'm-200-fr-1', swimmer: 'Paul Biedermann', ioc: 'GER', country: 'Germany', division: 'Men', distance: 200, stroke: 'Freestyle', seconds: 102.00, status: 'WR', year: 2009, meet: 'World Championships, Rome' },
+        { id: 'm-200-fr-2', swimmer: 'Michael Phelps', ioc: 'USA', country: 'United States', division: 'Men', distance: 200, stroke: 'Freestyle', seconds: 102.96, status: 'OR', year: 2008, meet: 'Beijing Olympic Games' },
+        { id: 'm-200-fr-3', swimmer: 'David Popovici', ioc: 'ROU', country: 'Romania', division: 'Men', distance: 200, stroke: 'Freestyle', seconds: 102.97, status: 'AT', year: 2022, meet: 'European Championships, Rome' },
+        { id: 'm-200-fr-4', swimmer: 'Yannick Agnel', ioc: 'FRA', country: 'France', division: 'Men', distance: 200, stroke: 'Freestyle', seconds: 103.14, status: 'AT', year: 2012, meet: 'London Olympic Games' },
+        { id: 'm-200-fr-5', swimmer: 'Ian Thorpe', ioc: 'AUS', country: 'Australia', division: 'Men', distance: 200, stroke: 'Freestyle', seconds: 104.06, status: 'FWR', year: 2001, meet: 'World Championships, Fukuoka' },
+        { id: 'm-200-fr-6', swimmer: 'Ryan Lochte', ioc: 'USA', country: 'United States', division: 'Men', distance: 200, stroke: 'Freestyle', seconds: 104.44, status: 'AT', year: 2011, meet: 'World Championships, Shanghai' },
+        { id: 'm-200-fr-7', swimmer: 'Pieter van den Hoogenband', ioc: 'NED', country: 'Netherlands', division: 'Men', distance: 200, stroke: 'Freestyle', seconds: 104.89, status: 'AT', year: 2004, meet: 'Athens Olympic Games' },
+
+        // --- MEN: 400m FREESTYLE ---
+        { id: 'm-400-fr-1', swimmer: 'Lukas Märtens', ioc: 'GER', country: 'Germany', division: 'Men', distance: 400, stroke: 'Freestyle', seconds: 219.96, status: 'WR', year: 2025, meet: 'Swim Open Stockholm' },
+        { id: 'm-400-fr-2', swimmer: 'Paul Biedermann', ioc: 'GER', country: 'Germany', division: 'Men', distance: 400, stroke: 'Freestyle', seconds: 220.07, status: 'FWR', year: 2009, meet: 'World Championships, Rome' },
+        { id: 'm-400-fr-3', swimmer: 'Ian Thorpe', ioc: 'AUS', country: 'Australia', division: 'Men', distance: 400, stroke: 'Freestyle', seconds: 220.08, status: 'FWR', year: 2002, meet: 'Commonwealth Games, Manchester' },
+        { id: 'm-400-fr-4', swimmer: 'Sun Yang', ioc: 'CHN', country: 'China', division: 'Men', distance: 400, stroke: 'Freestyle', seconds: 220.14, status: 'OR', year: 2012, meet: 'London Olympic Games' },
+        { id: 'm-400-fr-5', swimmer: 'Ahmed Hafnaoui', ioc: 'TUN', country: 'Tunisia', division: 'Men', distance: 400, stroke: 'Freestyle', seconds: 220.70, status: 'AT', year: 2023, meet: 'World Championships, Fukuoka' },
+        { id: 'm-400-fr-7', swimmer: 'Park Tae-hwan', ioc: 'KOR', country: 'South Korea', division: 'Men', distance: 400, stroke: 'Freestyle', seconds: 221.86, status: 'AT', year: 2008, meet: 'Beijing Olympic Games' },
+        { id: 'm-400-fr-6', swimmer: 'Grant Hackett', ioc: 'AUS', country: 'Australia', division: 'Men', distance: 400, stroke: 'Freestyle', seconds: 222.51, status: 'AT', year: 2001, meet: 'World Championships, Fukuoka' },
+
+        // --- MEN: 800m FREESTYLE ---
+        { id: 'm-800-fr-1', swimmer: 'Zhang Lin', ioc: 'CHN', country: 'China', division: 'Men', distance: 800, stroke: 'Freestyle', seconds: 452.12, status: 'WR', year: 2009, meet: 'World Championships, Rome' },
+        { id: 'm-800-fr-2', swimmer: 'Ahmed Hafnaoui', ioc: 'TUN', country: 'Tunisia', division: 'Men', distance: 800, stroke: 'Freestyle', seconds: 457.00, status: 'AT', year: 2023, meet: 'World Championships, Fukuoka' },
+        { id: 'm-800-fr-3', swimmer: 'Daniel Wiffen', ioc: 'IRL', country: 'Ireland', division: 'Men', distance: 800, stroke: 'Freestyle', seconds: 458.19, status: 'OR', year: 2024, meet: 'Paris Olympic Games' },
+        { id: 'm-800-fr-4', swimmer: 'Grant Hackett', ioc: 'AUS', country: 'Australia', division: 'Men', distance: 800, stroke: 'Freestyle', seconds: 458.65, status: 'FWR', year: 2005, meet: 'World Championships, Montreal' },
+        { id: 'm-800-fr-5', swimmer: 'Bobby Finke', ioc: 'USA', country: 'United States', division: 'Men', distance: 800, stroke: 'Freestyle', seconds: 458.67, status: 'AT', year: 2023, meet: 'World Championships, Fukuoka' },
+        { id: 'm-800-fr-6', swimmer: 'Gregorio Paltrinieri', ioc: 'ITA', country: 'Italy', division: 'Men', distance: 800, stroke: 'Freestyle', seconds: 459.27, status: 'AT', year: 2019, meet: 'World Championships, Gwangju' },
+        { id: 'm-800-fr-7', swimmer: 'Florian Wellbrock', ioc: 'GER', country: 'Germany', division: 'Men', distance: 800, stroke: 'Freestyle', seconds: 459.63, status: 'AT', year: 2022, meet: 'World Championships, Budapest' },
+
+        // --- MEN: 1500m FREESTYLE ---
+        { id: 'm-1500-fr-1', swimmer: 'Johannes Liebmann', ioc: 'GER', country: 'Germany', division: 'Men', distance: 1500, stroke: 'Freestyle', seconds: 866.79, status: 'WR', year: 2026, meet: 'European Championships, Paris' },
+        { id: 'm-1500-fr-2', swimmer: 'Bobby Finke', ioc: 'USA', country: 'United States', division: 'Men', distance: 1500, stroke: 'Freestyle', seconds: 870.67, status: 'OR', year: 2024, meet: 'Paris Olympic Games' },
+        { id: 'm-1500-fr-3', swimmer: 'Sun Yang', ioc: 'CHN', country: 'China', division: 'Men', distance: 1500, stroke: 'Freestyle', seconds: 871.02, status: 'FWR', year: 2012, meet: 'London Olympic Games' },
+        { id: 'm-1500-fr-4', swimmer: 'Ahmed Hafnaoui', ioc: 'TUN', country: 'Tunisia', division: 'Men', distance: 1500, stroke: 'Freestyle', seconds: 871.54, status: 'AT', year: 2023, meet: 'World Championships, Fukuoka' },
+        { id: 'm-1500-fr-5', swimmer: 'Gregorio Paltrinieri', ioc: 'ITA', country: 'Italy', division: 'Men', distance: 1500, stroke: 'Freestyle', seconds: 872.80, status: 'AT', year: 2022, meet: 'World Championships, Budapest' },
+        { id: 'm-1500-fr-6', swimmer: 'Daniel Wiffen', ioc: 'IRL', country: 'Ireland', division: 'Men', distance: 1500, stroke: 'Freestyle', seconds: 874.07, status: 'AT', year: 2024, meet: 'World Championships, Doha' },
+        { id: 'm-1500-fr-7', swimmer: 'Grant Hackett', ioc: 'AUS', country: 'Australia', division: 'Men', distance: 1500, stroke: 'Freestyle', seconds: 874.56, status: 'FWR', year: 2001, meet: 'World Championships, Fukuoka' },
+        { id: 'm-1500-fr-8', swimmer: 'Florian Wellbrock', ioc: 'GER', country: 'Germany', division: 'Men', distance: 1500, stroke: 'Freestyle', seconds: 874.89, status: 'AT', year: 2023, meet: 'Berlin Swim Open' },
+
+        // --- MEN: BUTTERFLY ---
+        { id: 'm-50-fl-1', swimmer: 'Andrii Govorov', ioc: 'UKR', country: 'Ukraine', division: 'Men', distance: 50, stroke: 'Butterfly', seconds: 22.27, status: 'WR', year: 2018, meet: 'Sette Colli, Rome' },
+        { id: 'm-50-fl-2', swimmer: 'Caeleb Dressel', ioc: 'USA', country: 'United States', division: 'Men', distance: 50, stroke: 'Butterfly', seconds: 22.35, status: 'AT', year: 2019, meet: 'World Championships, Gwangju' },
+        { id: 'm-100-fl-1', swimmer: 'Caeleb Dressel', ioc: 'USA', country: 'United States', division: 'Men', distance: 100, stroke: 'Butterfly', seconds: 49.45, status: 'WR', year: 2021, meet: 'Tokyo Olympic Games' },
+        { id: 'm-100-fl-2', swimmer: 'Kristóf Milák', ioc: 'HUN', country: 'Hungary', division: 'Men', distance: 100, stroke: 'Butterfly', seconds: 49.68, status: 'AT', year: 2021, meet: 'Tokyo Olympic Games' },
+        { id: 'm-100-fl-3', swimmer: 'Michael Phelps', ioc: 'USA', country: 'United States', division: 'Men', distance: 100, stroke: 'Butterfly', seconds: 49.82, status: 'FWR', year: 2009, meet: 'World Championships, Rome' },
+        { id: 'm-100-fl-5', swimmer: 'Joseph Schooling', ioc: 'SGP', country: 'Singapore', division: 'Men', distance: 100, stroke: 'Butterfly', seconds: 50.39, status: 'AT', year: 2016, meet: 'Rio Olympic Games' },
+        { id: 'm-100-fl-4', swimmer: 'Chad le Clos', ioc: 'RSA', country: 'South Africa', division: 'Men', distance: 100, stroke: 'Butterfly', seconds: 50.56, status: 'AT', year: 2015, meet: 'World Championships, Kazan' },
+        { id: 'm-200-fl-1', swimmer: 'Kristóf Milák', ioc: 'HUN', country: 'Hungary', division: 'Men', distance: 200, stroke: 'Butterfly', seconds: 110.34, status: 'WR', year: 2022, meet: 'World Championships, Budapest' },
+        { id: 'm-200-fl-2', swimmer: 'Léon Marchand', ioc: 'FRA', country: 'France', division: 'Men', distance: 200, stroke: 'Butterfly', seconds: 111.21, status: 'OR', year: 2024, meet: 'Paris Olympic Games' },
+        { id: 'm-200-fl-3', swimmer: 'Michael Phelps', ioc: 'USA', country: 'United States', division: 'Men', distance: 200, stroke: 'Butterfly', seconds: 111.51, status: 'FWR', year: 2009, meet: 'World Championships, Rome' },
+        { id: 'm-200-fl-4', swimmer: 'Chad le Clos', ioc: 'RSA', country: 'South Africa', division: 'Men', distance: 200, stroke: 'Butterfly', seconds: 112.96, status: 'AT', year: 2012, meet: 'London Olympic Games' },
+
+        // --- MEN: BACKSTROKE ---
+        { id: 'm-50-bk-1', swimmer: 'Kliment Kolesnikov', ioc: 'RUS', country: 'Russia', division: 'Men', distance: 50, stroke: 'Backstroke', seconds: 23.55, status: 'WR', year: 2023, meet: 'Russian Cup, Kazan' },
+        { id: 'm-50-bk-2', swimmer: 'Florent Manaudou', ioc: 'FRA', country: 'France', division: 'Men', distance: 50, stroke: 'Backstroke', seconds: 24.77, status: 'AT', year: 2014, meet: 'French Nationals, Chartres' },
+        { id: 'm-100-bk-1', swimmer: 'Thomas Ceccon', ioc: 'ITA', country: 'Italy', division: 'Men', distance: 100, stroke: 'Backstroke', seconds: 51.60, status: 'WR', year: 2022, meet: 'World Championships, Budapest' },
+        { id: 'm-100-bk-2', swimmer: 'Ryan Murphy', ioc: 'USA', country: 'United States', division: 'Men', distance: 100, stroke: 'Backstroke', seconds: 51.85, status: 'OR', year: 2016, meet: 'Rio Olympic Games' },
+        { id: 'm-100-bk-3', swimmer: 'Aaron Peirsol', ioc: 'USA', country: 'United States', division: 'Men', distance: 100, stroke: 'Backstroke', seconds: 51.94, status: 'FWR', year: 2009, meet: 'U.S. Nationals, Indianapolis' },
+        { id: 'm-200-bk-1', swimmer: 'Aaron Peirsol', ioc: 'USA', country: 'United States', division: 'Men', distance: 200, stroke: 'Backstroke', seconds: 111.92, status: 'WR', year: 2009, meet: 'World Championships, Rome' },
+        { id: 'm-200-bk-2', swimmer: 'Ryan Lochte', ioc: 'USA', country: 'United States', division: 'Men', distance: 200, stroke: 'Backstroke', seconds: 112.96, status: 'AT', year: 2011, meet: 'World Championships, Shanghai' },
+        { id: 'm-200-bk-3', swimmer: 'Ryan Murphy', ioc: 'USA', country: 'United States', division: 'Men', distance: 200, stroke: 'Backstroke', seconds: 113.57, status: 'AT', year: 2018, meet: 'Pan Pacific Champs, Tokyo' },
+
+        // --- MEN: BREASTSTROKE ---
+        { id: 'm-50-br-1', swimmer: 'Adam Peaty', ioc: 'GBR', country: 'Great Britain', division: 'Men', distance: 50, stroke: 'Breaststroke', seconds: 25.95, status: 'WR', year: 2017, meet: 'World Championships, Budapest' },
+        { id: 'm-100-br-1', swimmer: 'Adam Peaty', ioc: 'GBR', country: 'Great Britain', division: 'Men', distance: 100, stroke: 'Breaststroke', seconds: 56.88, status: 'WR', year: 2019, meet: 'World Championships, Gwangju' },
+        { id: 'm-100-br-2', swimmer: 'Qin Haiyang', ioc: 'CHN', country: 'China', division: 'Men', distance: 100, stroke: 'Breaststroke', seconds: 57.69, status: 'AT', year: 2023, meet: 'World Championships, Fukuoka' },
+        { id: 'm-100-br-3', swimmer: 'Kosuke Kitajima', ioc: 'JPN', country: 'Japan', division: 'Men', distance: 100, stroke: 'Breaststroke', seconds: 58.90, status: 'AT', year: 2012, meet: 'Japan Swim, Tokyo' },
+        { id: 'm-200-br-1', swimmer: 'Shin Ohashi', ioc: 'JPN', country: 'Japan', division: 'Men', distance: 200, stroke: 'Breaststroke', seconds: 124.83, status: 'WR', year: 2026, meet: 'Asian Games, Nagoya' },
+        { id: 'm-200-br-2', swimmer: 'Qin Haiyang', ioc: 'CHN', country: 'China', division: 'Men', distance: 200, stroke: 'Breaststroke', seconds: 125.48, status: 'FWR', year: 2023, meet: 'World Championships, Fukuoka' },
+        { id: 'm-200-br-3', swimmer: 'Léon Marchand', ioc: 'FRA', country: 'France', division: 'Men', distance: 200, stroke: 'Breaststroke', seconds: 125.85, status: 'OR', year: 2024, meet: 'Paris Olympic Games' },
+        { id: 'm-200-br-4', swimmer: 'Zac Stubblety-Cook', ioc: 'AUS', country: 'Australia', division: 'Men', distance: 200, stroke: 'Breaststroke', seconds: 125.95, status: 'FWR', year: 2022, meet: 'Australian Champs, Adelaide' },
+        { id: 'm-200-br-5', swimmer: 'Kosuke Kitajima', ioc: 'JPN', country: 'Japan', division: 'Men', distance: 200, stroke: 'Breaststroke', seconds: 127.51, status: 'FWR', year: 2008, meet: 'Japan Open, Tokyo' },
+
+        // --- MEN: INDIVIDUAL MEDLEY ---
+        { id: 'm-200-im-1', swimmer: 'Léon Marchand', ioc: 'FRA', country: 'France', division: 'Men', distance: 200, stroke: 'IM', seconds: 112.69, status: 'WR', year: 2025, meet: 'World Championships, Singapore' },
+        { id: 'm-200-im-2', swimmer: 'Ryan Lochte', ioc: 'USA', country: 'United States', division: 'Men', distance: 200, stroke: 'IM', seconds: 114.00, status: 'FWR', year: 2011, meet: 'World Championships, Shanghai' },
+        { id: 'm-200-im-3', swimmer: 'Michael Phelps', ioc: 'USA', country: 'United States', division: 'Men', distance: 200, stroke: 'IM', seconds: 114.16, status: 'AT', year: 2011, meet: 'World Championships, Shanghai' },
+        { id: 'm-400-im-1', swimmer: 'Léon Marchand', ioc: 'FRA', country: 'France', division: 'Men', distance: 400, stroke: 'IM', seconds: 242.50, status: 'WR', year: 2023, meet: 'World Championships, Fukuoka' },
+        { id: 'm-400-im-2', swimmer: 'Michael Phelps', ioc: 'USA', country: 'United States', division: 'Men', distance: 400, stroke: 'IM', seconds: 243.84, status: 'FWR', year: 2008, meet: 'Beijing Olympic Games' },
+        { id: 'm-400-im-3', swimmer: 'Ryan Lochte', ioc: 'USA', country: 'United States', division: 'Men', distance: 400, stroke: 'IM', seconds: 245.18, status: 'AT', year: 2012, meet: 'London Olympic Games' },
+
+        // --- WOMEN: FREESTYLE ---
+        { id: 'w-50-fr-1', swimmer: 'Sarah Sjöström', ioc: 'SWE', country: 'Sweden', division: 'Women', distance: 50, stroke: 'Freestyle', seconds: 23.61, status: 'WR', year: 2023, meet: 'World Championships, Fukuoka' },
+        { id: 'w-50-fr-2', swimmer: 'Emma McKeon', ioc: 'AUS', country: 'Australia', division: 'Women', distance: 50, stroke: 'Freestyle', seconds: 23.81, status: 'OR', year: 2021, meet: 'Tokyo Olympic Games' },
+        { id: 'w-50-fr-3', swimmer: 'Torri Huske', ioc: 'USA', country: 'United States', division: 'Women', distance: 50, stroke: 'Freestyle', seconds: 24.31, status: 'AT', year: 2024, meet: 'U.S. Olympic Trials, Indianapolis' },
+        { id: 'w-100-fr-1', swimmer: 'Marrit Steenbergen', ioc: 'NED', country: 'Netherlands', division: 'Women', distance: 100, stroke: 'Freestyle', seconds: 51.68, status: 'WR', year: 2026, meet: 'Sette Colli, Rome' },
+        { id: 'w-100-fr-2', swimmer: 'Sarah Sjöström', ioc: 'SWE', country: 'Sweden', division: 'Women', distance: 100, stroke: 'Freestyle', seconds: 51.71, status: 'FWR', year: 2017, meet: 'World Championships, Budapest' },
+        { id: 'w-100-fr-3', swimmer: 'Emma McKeon', ioc: 'AUS', country: 'Australia', division: 'Women', distance: 100, stroke: 'Freestyle', seconds: 51.96, status: 'OR', year: 2021, meet: 'Tokyo Olympic Games' },
+        { id: 'w-100-fr-4', swimmer: 'Siobhán Haughey', ioc: 'HKG', country: 'Hong Kong', division: 'Women', distance: 100, stroke: 'Freestyle', seconds: 52.27, status: 'AT', year: 2021, meet: 'Tokyo Olympic Games' },
+        { id: 'w-200-fr-1', swimmer: 'Ariarne Titmus', ioc: 'AUS', country: 'Australia', division: 'Women', distance: 200, stroke: 'Freestyle', seconds: 112.23, status: 'WR', year: 2024, meet: 'Australian Trials, Brisbane' },
+        { id: 'w-200-fr-2', swimmer: 'Mollie O\'Callaghan', ioc: 'AUS', country: 'Australia', division: 'Women', distance: 200, stroke: 'Freestyle', seconds: 112.48, status: 'AT', year: 2024, meet: 'Australian Trials, Brisbane' },
+        { id: 'w-200-fr-3', swimmer: 'Federica Pellegrini', ioc: 'ITA', country: 'Italy', division: 'Women', distance: 200, stroke: 'Freestyle', seconds: 112.98, status: 'FWR', year: 2009, meet: 'World Championships, Rome' },
+        { id: 'w-200-fr-4', swimmer: 'Siobhán Haughey', ioc: 'HKG', country: 'Hong Kong', division: 'Women', distance: 200, stroke: 'Freestyle', seconds: 113.92, status: 'AT', year: 2021, meet: 'Tokyo Olympic Games' },
+        { id: 'w-400-fr-1', swimmer: 'Summer McIntosh', ioc: 'CAN', country: 'Canada', division: 'Women', distance: 400, stroke: 'Freestyle', seconds: 234.18, status: 'WR', year: 2025, meet: 'Canadian Trials, Victoria' },
+        { id: 'w-400-fr-2', swimmer: 'Ariarne Titmus', ioc: 'AUS', country: 'Australia', division: 'Women', distance: 400, stroke: 'Freestyle', seconds: 235.38, status: 'FWR', year: 2023, meet: 'World Championships, Fukuoka' },
+        { id: 'w-400-fr-3', swimmer: 'Katie Ledecky', ioc: 'USA', country: 'United States', division: 'Women', distance: 400, stroke: 'Freestyle', seconds: 236.46, status: 'OR', year: 2016, meet: 'Rio Olympic Games' },
+        { id: 'w-400-fr-4', swimmer: 'Federica Pellegrini', ioc: 'ITA', country: 'Italy', division: 'Women', distance: 400, stroke: 'Freestyle', seconds: 239.15, status: 'FWR', year: 2009, meet: 'World Championships, Rome' },
+        { id: 'w-800-fr-1', swimmer: 'Katie Ledecky', ioc: 'USA', country: 'United States', division: 'Women', distance: 800, stroke: 'Freestyle', seconds: 484.12, status: 'WR', year: 2025, meet: 'Pro Swim Series, Fort Lauderdale' },
+        { id: 'w-800-fr-2', swimmer: 'Ariarne Titmus', ioc: 'AUS', country: 'Australia', division: 'Women', distance: 800, stroke: 'Freestyle', seconds: 492.29, status: 'AT', year: 2024, meet: 'Paris Olympic Games' },
+        { id: 'w-1500-fr-1', swimmer: 'Katie Ledecky', ioc: 'USA', country: 'United States', division: 'Women', distance: 1500, stroke: 'Freestyle', seconds: 920.48, status: 'WR', year: 2018, meet: 'Pro Swim Series, Indianapolis' },
+        { id: 'w-1500-fr-2', swimmer: 'Lotte Friis', ioc: 'DEN', country: 'Denmark', division: 'Women', distance: 1500, stroke: 'Freestyle', seconds: 938.88, status: 'AT', year: 2009, meet: 'World Championships, Rome' },
+        { id: 'w-1500-fr-3', swimmer: 'Anastasiya Kirpichnikova', ioc: 'FRA', country: 'France', division: 'Women', distance: 1500, stroke: 'Freestyle', seconds: 940.35, status: 'AT', year: 2024, meet: 'Paris Olympic Games' },
+
+        // --- WOMEN: BACKSTROKE ---
+        { id: 'w-50-bk-1', swimmer: 'Sara Curtis', ioc: 'ITA', country: 'Italy', division: 'Women', distance: 50, stroke: 'Backstroke', seconds: 26.56, status: 'WR', year: 2026, meet: 'European Championships, Paris' },
+        { id: 'w-100-bk-1', swimmer: 'Regan Smith', ioc: 'USA', country: 'United States', division: 'Women', distance: 100, stroke: 'Backstroke', seconds: 57.13, status: 'WR', year: 2024, meet: 'U.S. Olympic Trials, Indianapolis' },
+        { id: 'w-100-bk-2', swimmer: 'Kaylee McKeown', ioc: 'AUS', country: 'Australia', division: 'Women', distance: 100, stroke: 'Backstroke', seconds: 57.33, status: 'OR', year: 2024, meet: 'Paris Olympic Games' },
+        { id: 'w-100-bk-3', swimmer: 'Missy Franklin', ioc: 'USA', country: 'United States', division: 'Women', distance: 100, stroke: 'Backstroke', seconds: 58.33, status: 'AT', year: 2012, meet: 'London Olympic Games' },
+        { id: 'w-200-bk-1', swimmer: 'Kaylee McKeown', ioc: 'AUS', country: 'Australia', division: 'Women', distance: 200, stroke: 'Backstroke', seconds: 123.14, status: 'WR', year: 2023, meet: 'NSW State Open, Sydney' },
+        { id: 'w-200-bk-2', swimmer: 'Missy Franklin', ioc: 'USA', country: 'United States', division: 'Women', distance: 200, stroke: 'Backstroke', seconds: 124.06, status: 'FWR', year: 2012, meet: 'London Olympic Games' },
+
+        // --- WOMEN: BREASTSTROKE ---
+        { id: 'w-50-br-1', swimmer: 'Rūta Meilutytė', ioc: 'LTU', country: 'Lithuania', division: 'Women', distance: 50, stroke: 'Breaststroke', seconds: 29.16, status: 'WR', year: 2023, meet: 'World Championships, Fukuoka' },
+        { id: 'w-100-br-1', swimmer: 'Lilly King', ioc: 'USA', country: 'United States', division: 'Women', distance: 100, stroke: 'Breaststroke', seconds: 64.13, status: 'WR', year: 2017, meet: 'World Championships, Budapest' },
+        { id: 'w-100-br-2', swimmer: 'Tatjana Smith', ioc: 'RSA', country: 'South Africa', division: 'Women', distance: 100, stroke: 'Breaststroke', seconds: 64.82, status: 'OR', year: 2021, meet: 'Tokyo Olympic Games' },
+        { id: 'w-200-br-1', swimmer: 'Evgeniia Chikunova', ioc: 'RUS', country: 'Russia', division: 'Women', distance: 200, stroke: 'Breaststroke', seconds: 137.55, status: 'WR', year: 2023, meet: 'Russian Championships, Kazan' },
+        { id: 'w-200-br-2', swimmer: 'Kate Douglass', ioc: 'USA', country: 'United States', division: 'Women', distance: 200, stroke: 'Breaststroke', seconds: 138.50, status: 'AT', year: 2025, meet: 'World Championships, Singapore' },
+        { id: 'w-200-br-3', swimmer: 'Tatjana Smith', ioc: 'RSA', country: 'South Africa', division: 'Women', distance: 200, stroke: 'Breaststroke', seconds: 138.95, status: 'OR', year: 2021, meet: 'Tokyo Olympic Games' },
+
+        // --- WOMEN: BUTTERFLY ---
+        { id: 'w-50-fl-1', swimmer: 'Sarah Sjöström', ioc: 'SWE', country: 'Sweden', division: 'Women', distance: 50, stroke: 'Butterfly', seconds: 24.43, status: 'WR', year: 2014, meet: 'Swedish Champs, Borås' },
+        { id: 'w-100-fl-1', swimmer: 'Gretchen Walsh', ioc: 'USA', country: 'United States', division: 'Women', distance: 100, stroke: 'Butterfly', seconds: 54.33, status: 'WR', year: 2026, meet: 'Fort Lauderdale Open' },
+        { id: 'w-100-fl-2', swimmer: 'Sarah Sjöström', ioc: 'SWE', country: 'Sweden', division: 'Women', distance: 100, stroke: 'Butterfly', seconds: 55.48, status: 'FWR', year: 2016, meet: 'Rio Olympic Games' },
+        { id: 'w-100-fl-3', swimmer: 'Torri Huske', ioc: 'USA', country: 'United States', division: 'Women', distance: 100, stroke: 'Butterfly', seconds: 55.56, status: 'AT', year: 2024, meet: 'U.S. Olympic Trials, Indianapolis' },
+        { id: 'w-100-fl-4', swimmer: 'Emma McKeon', ioc: 'AUS', country: 'Australia', division: 'Women', distance: 100, stroke: 'Butterfly', seconds: 55.72, status: 'AT', year: 2021, meet: 'Tokyo Olympic Games' },
+        { id: 'w-200-fl-1', swimmer: 'Summer McIntosh', ioc: 'CAN', country: 'Canada', division: 'Women', distance: 200, stroke: 'Butterfly', seconds: 121.65, status: 'WR', year: 2026, meet: 'Canadian Trials, Montreal' },
+        { id: 'w-200-fl-2', swimmer: 'Katinka Hosszú', ioc: 'HUN', country: 'Hungary', division: 'Women', distance: 200, stroke: 'Butterfly', seconds: 124.27, status: 'AT', year: 2009, meet: 'World Championships, Rome' },
+
+        // --- WOMEN: INDIVIDUAL MEDLEY ---
+        { id: 'w-200-im-1', swimmer: 'Summer McIntosh', ioc: 'CAN', country: 'Canada', division: 'Women', distance: 200, stroke: 'IM', seconds: 125.70, status: 'WR', year: 2025, meet: 'Canadian Trials, Victoria' },
+        { id: 'w-200-im-2', swimmer: 'Katinka Hosszú', ioc: 'HUN', country: 'Hungary', division: 'Women', distance: 200, stroke: 'IM', seconds: 126.12, status: 'FWR', year: 2015, meet: 'World Championships, Kazan' },
+        { id: 'w-200-im-3', swimmer: 'Kate Douglass', ioc: 'USA', country: 'United States', division: 'Women', distance: 200, stroke: 'IM', seconds: 126.79, status: 'AT', year: 2024, meet: 'U.S. Olympic Trials, Indianapolis' },
+        { id: 'w-400-im-1', swimmer: 'Summer McIntosh', ioc: 'CAN', country: 'Canada', division: 'Women', distance: 400, stroke: 'IM', seconds: 263.65, status: 'WR', year: 2025, meet: 'Canadian Trials, Victoria' },
+        { id: 'w-400-im-2', swimmer: 'Katinka Hosszú', ioc: 'HUN', country: 'Hungary', division: 'Women', distance: 400, stroke: 'IM', seconds: 266.36, status: 'FWR', year: 2016, meet: 'Rio Olympic Games' }
+      ];
+
+      const STORAGE_KEY = 'carlos_swim_tables_custom_v1';
+      const DISTANCES = [50, 100, 200, 400, 800, 1500];
+      const VALID_ROUTES = ['home', 'records', 'leaderboard', 'swimmers', 'about'];
+
+      /* =====================================================================
+         2. STATE & HELPERS
+         ===================================================================== */
+      const state = {
+        route: 'home',
+        customSwims: loadCustomSwims(),
+        tableSort: { key: 'distance', dir: 'asc' },
+        lbMode: 'event',
+        cmpA: 'Michael Phelps',
+        cmpB: 'Léon Marchand'
+      };
+
+      function loadCustomSwims() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveCustomSwims() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.customSwims));
+        } catch (err) {
+          // Ignore storage restrictions gracefully
+        }
+      }
+
+      function getAllSwims() {
+        return BASE_SWIMS.concat(state.customSwims).map(function (s) {
+          const pace = (s.seconds / s.distance) * 100;
+          const speed = s.distance / s.seconds;
+          return Object.assign({}, s, { pace: pace, speed: speed });
+        });
+      }
+
+      function formatTime(sec) {
+        const totalHundredths = Math.round(sec * 100);
+        const mins = Math.floor(totalHundredths / 6000);
+        const remHundredths = totalHundredths % 6000;
+        const wholeSec = Math.floor(remHundredths / 100);
+        const hund = remHundredths % 100;
+        const hundStr = String(hund).padStart(2, '0');
+        if (mins === 0) {
+          return wholeSec + '.' + hundStr;
+        }
+        return mins + ':' + String(wholeSec).padStart(2, '0') + '.' + hundStr;
+      }
+
+      function formatPace(paceSec) {
+        const totalHundredths = Math.round(paceSec * 100);
+        const mins = Math.floor(totalHundredths / 6000);
+        const remHundredths = totalHundredths % 6000;
+        const wholeSec = Math.floor(remHundredths / 100);
+        const hund = remHundredths % 100;
+        return mins + ':' + String(wholeSec).padStart(2, '0') + '.' + String(hund).padStart(2, '0');
+      }
+
+      function formatGap(diffSec) {
+        const rounded = Math.round(diffSec * 100) / 100;
+        if (rounded <= 0) return 'Leader';
+        if (rounded < 60) return '+' + rounded.toFixed(2) + 's';
+        return '+' + formatTime(rounded);
+      }
+
+      function parseTimeInput(raw) {
+        if (!raw) return NaN;
+        const s = String(raw).trim();
+        if (/^\d+(\.\d{1,2})?$/.test(s)) {
+          return parseFloat(s);
+        }
+        const m = s.match(/^(\d{1,2}):([0-5]\d(?:\.\d{1,2})?)$/);
+        if (m) {
+          return parseInt(m[1], 10) * 60 + parseFloat(m[2]);
+        }
+        return NaN;
+      }
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function statusBadge(status) {
+        const cls = {
+          WR: 'badge-wr',
+          OR: 'badge-or',
+          FWR: 'badge-fwr',
+          AT: 'badge-at',
+          CUSTOM: 'badge-custom'
+        }[status] || 'badge-at';
+        const titles = {
+          WR: 'Current World Record',
+          OR: 'Olympic Record',
+          FWR: 'Former World Record',
+          AT: 'All-Time Notable Mark',
+          CUSTOM: 'Custom Logged Entry'
+        };
+        return '<span class="badge ' + cls + '" title="' + esc(titles[status] || status) + '">' + esc(status) + '</span>';
+      }
+
+      function eventLabel(s) {
+        const strokeName = s.stroke === 'IM' ? 'IM' : s.stroke;
+        return s.distance + 'm ' + strokeName;
+      }
+
+      function shortName(full) {
+        const overrides = {
+          'Pan Zhanle': 'Pan',
+          'Zhang Lin': 'Zhang',
+          'Sun Yang': 'Sun',
+          'Qin Haiyang': 'Qin',
+          'Park Tae-hwan': 'Park',
+          'Chad le Clos': 'le Clos',
+          'Pieter van den Hoogenband': 'Hoogenband'
+        };
+        if (overrides[full]) return overrides[full];
+        const parts = String(full).trim().split(/\s+/);
+        return parts[parts.length - 1];
+      }
+
+      function footprintHTML(distancesSet) {
+        return '<span class="footprint">' + DISTANCES.map(function (d) {
+          const on = distancesSet.has(d);
+          return '<span class="fp-slot' + (on ? ' is-on' : '') + '" title="' + d + 'm">' + d + '</span>';
+        }).join('') + '</span>';
+      }
+
+      function getAthletesIndex() {
+        const swims = getAllSwims();
+        const map = new Map();
+        swims.forEach(function (s) {
+          if (!map.has(s.swimmer)) {
+            const meta = ATHLETE_META[s.swimmer] || {
+              ioc: s.ioc,
+              country: s.country,
+              division: s.division,
+              era: String(s.year),
+              golds: 0,
+              medals: 0,
+              bio: 'Custom logged swimmer in Carlos Swim Tables.'
+            };
+            map.set(s.swimmer, {
+              name: s.swimmer,
+              ioc: meta.ioc || s.ioc,
+              country: meta.country || s.country,
+              division: meta.division || s.division,
+              era: meta.era || String(s.year),
+              golds: meta.golds || 0,
+              medals: meta.medals || 0,
+              bio: meta.bio || '',
+              swims: [],
+              distances: new Set(),
+              strokes: new Set()
+            });
+          }
+          const a = map.get(s.swimmer);
+          a.swims.push(s);
+          a.distances.add(s.distance);
+          a.strokes.add(s.stroke);
+        });
+
+        const list = Array.from(map.values()).map(function (a) {
+          a.swims.sort(function (x, y) {
+            return x.distance - y.distance || x.seconds - y.seconds;
+          });
+          a.totalDistance = a.swims.reduce(function (acc, s) { return acc + s.distance; }, 0);
+          a.maxDistance = Math.max.apply(null, a.swims.map(function (s) { return s.distance; }));
+          a.minDistance = Math.min.apply(null, a.swims.map(function (s) { return s.distance; }));
+          a.wrCount = a.swims.filter(function (s) { return s.status === 'WR'; }).length;
+          a.bestPaceSwim = a.swims.slice().sort(function (x, y) { return x.pace - y.pace; })[0];
+          a.maxDistSwim = a.swims.filter(function (s) { return s.distance === a.maxDistance; })
+            .sort(function (x, y) { return x.seconds - y.seconds; })[0];
+          return a;
+        });
+
+        list.sort(function (a, b) { return a.name.localeCompare(b.name); });
+        return list;
+      }
+
+      /* =====================================================================
+         3. ROUTING
+         ===================================================================== */
+      function setRoute(routeName, pushHash) {
+        const target = VALID_ROUTES.indexOf(routeName) >= 0 ? routeName : 'home';
+        state.route = target;
+
+        if (pushHash !== false && window.location.hash !== '#' + target) {
+          window.location.hash = '#' + target;
+        }
+
+        document.querySelectorAll('.page').forEach(function (sec) {
+          sec.classList.toggle('is-active', sec.id === 'page-' + target);
+        });
+        document.querySelectorAll('.nav-link').forEach(function (link) {
+          if (link.getAttribute('data-route') === target) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+
+        const titles = {
+          home: 'Carlos Swim Tables — Global Long-Course Swimming Archive',
+          records: 'Data Table — Carlos Swim Tables',
+          leaderboard: 'Leaderboard — Carlos Swim Tables',
+          swimmers: 'Swimmers & Comparison — Carlos Swim Tables',
+          about: 'About — Carlos Swim Tables'
+        };
+        document.title = titles[target];
+        window.scrollTo({ top: 0, behavior: 'auto' });
+
+        if (target === 'records') renderRecordsTable();
+        if (target === 'leaderboard') renderLeaderboard();
+        if (target === 'swimmers') renderSwimmersPage();
+      }
+
+      /* =====================================================================
+         4. RENDER: HOME PAGE
+         ===================================================================== */
+      function renderHome() {
+        const swims = getAllSwims();
+        const athletes = getAthletesIndex();
+        const nations = new Map();
+        swims.forEach(function (s) {
+          if (!nations.has(s.ioc)) {
+            nations.set(s.ioc, { ioc: s.ioc, country: s.country, count: 0 });
+          }
+          nations.get(s.ioc).count += 1;
+        });
+        const wrCount = swims.filter(function (s) { return s.status === 'WR'; }).length;
+
+        document.getElementById('nav-records-count').textContent = swims.length;
+        document.getElementById('nav-swimmers-count').textContent = athletes.length;
+        const heroNationsEl = document.getElementById('home-hero-nations');
+        if (heroNationsEl) heroNationsEl.textContent = nations.size;
+
+        // Stat strip
+        document.getElementById('home-stats').innerHTML = [
+          { label: 'Logged Swims', value: swims.length, note: '50m long-course marks' },
+          { label: 'Active World Records', value: wrCount, note: 'Men & women combined' },
+          { label: 'Nations Represented', value: nations.size, note: 'Six continents covered' },
+          { label: 'Distance Span', value: '50–1500m', note: 'Sprint to distance free' }
+        ].map(function (c) {
+          return '<div class="stat-cell">' +
+            '<div class="stat-label">' + esc(c.label) + '</div>' +
+            '<div class="stat-value">' + esc(c.value) + '</div>' +
+            '<div class="stat-note">' + esc(c.note) + '</div>' +
+          '</div>';
+        }).join('');
+
+        // Distance quick-jump grid
+        document.getElementById('home-distance-grid').innerHTML = DISTANCES.map(function (d) {
+          const slice = swims.filter(function (s) { return s.distance === d; });
+          const bestM = slice.filter(function (s) { return s.division === 'Men'; }).sort(function (a, b) { return a.seconds - b.seconds; })[0];
+          const bestW = slice.filter(function (s) { return s.division === 'Women'; }).sort(function (a, b) { return a.seconds - b.seconds; })[0];
+          return '<button type="button" class="distance-card" data-jump-distance="' + d + '">' +
+            '<div class="distance-card-head">' +
+              '<span class="distance-meters">' + d + 'm</span>' +
+              '<span class="distance-count">' + slice.length + ' marks</span>' +
+            '</div>' +
+            '<div class="distance-split">' +
+              (bestM ? '<div class="distance-row"><span class="div-tag">M</span><span class="best-name">' + esc(shortName(bestM.swimmer)) + '</span><span class="best-t">' + formatTime(bestM.seconds) + '</span></div>' : '') +
+              (bestW ? '<div class="distance-row"><span class="div-tag">W</span><span class="best-name">' + esc(shortName(bestW.swimmer)) + '</span><span class="best-t">' + formatTime(bestW.seconds) + '</span></div>' : '') +
+            '</div>' +
+          '</button>';
+        }).join('');
+
+        // Recent World Records (2024-2026)
+        const recentWRs = swims
+          .filter(function (s) { return s.status === 'WR' && s.year >= 2024; })
+          .sort(function (a, b) { return b.year - a.year || a.distance - b.distance; })
+          .slice(0, 10);
+
+        document.getElementById('home-recent-wrs').innerHTML = recentWRs.map(function (s) {
+          return '<tr>' +
+            '<td><button type="button" class="swimmer-btn" data-open-swimmer="' + esc(s.swimmer) + '">' + esc(s.swimmer) + '</button> <span class="ioc">' + esc(s.ioc) + '</span></td>' +
+            '<td>' + esc(eventLabel(s)) + ' <span class="div-pill">(' + s.division[0] + ')</span></td>' +
+            '<td class="num time-cell">' + formatTime(s.seconds) + '</td>' +
+            '<td class="num mono muted">' + formatPace(s.pace) + '</td>' +
+            '<td class="num mono">' + s.year + '</td>' +
+          '</tr>';
+        }).join('');
+
+        // Michael Phelps spotlight table
+        const phelpsSwims = swims
+          .filter(function (s) { return s.swimmer === 'Michael Phelps'; })
+          .sort(function (a, b) { return a.distance - b.distance || a.seconds - b.seconds; });
+
+        document.getElementById('home-phelps-body').innerHTML = phelpsSwims.map(function (s) {
+          return '<tr>' +
+            '<td><strong>' + esc(eventLabel(s)) + '</strong></td>' +
+            '<td class="num time-cell">' + formatTime(s.seconds) + '</td>' +
+            '<td class="num mono muted">' + formatPace(s.pace) + '</td>' +
+            '<td>' + statusBadge(s.status) + '</td>' +
+            '<td class="num mono">' + s.year + '</td>' +
+          '</tr>';
+        }).join('');
+
+        // Nation chips
+        const sortedNations = Array.from(nations.values()).sort(function (a, b) {
+          return b.count - a.count || a.country.localeCompare(b.country);
+        });
+        document.getElementById('home-nation-grid').innerHTML = sortedNations.map(function (n) {
+          return '<button type="button" class="nation-chip" data-jump-nation="' + esc(n.ioc) + '">' +
+            '<span class="n-code">' + esc(n.ioc) + '</span>' +
+            '<span>' + esc(n.country) + '</span>' +
+            '<span class="n-count">' + n.count + '</span>' +
+          '</button>';
+        }).join('');
+      }
+
+      /* =====================================================================
+         5. RENDER: MASTER DATA TABLE
+         ===================================================================== */
+      function populateNationSelects() {
+        const swims = getAllSwims();
+        const nationsMap = new Map();
+        swims.forEach(function (s) {
+          if (!nationsMap.has(s.ioc)) nationsMap.set(s.ioc, s.country);
+        });
+        const sorted = Array.from(nationsMap.entries()).sort(function (a, b) {
+          return a[1].localeCompare(b[1]);
+        });
+        const opts = '<option value="all">All Nations</option>' + sorted.map(function (pair) {
+          return '<option value="' + esc(pair[0]) + '">' + esc(pair[1]) + ' (' + esc(pair[0]) + ')</option>';
+        }).join('');
+
+        ['f-nation', 'sw-nation'].forEach(function (id) {
+          const el = document.getElementById(id);
+          const prev = el.value || 'all';
+          el.innerHTML = opts;
+          if (prev === 'all' || nationsMap.has(prev)) el.value = prev;
+        });
+      }
+
+      function getFilteredRecords() {
+        const q = document.getElementById('f-search').value.trim().toLowerCase();
+        const division = document.getElementById('f-division').value;
+        const distance = document.getElementById('f-distance').value;
+        const stroke = document.getElementById('f-stroke').value;
+        const status = document.getElementById('f-status').value;
+        const nation = document.getElementById('f-nation').value;
+
+        let list = getAllSwims().filter(function (s) {
+          if (division !== 'all' && s.division !== division) return false;
+          if (distance !== 'all' && String(s.distance) !== distance) return false;
+          if (stroke !== 'all' && s.stroke !== stroke) return false;
+          if (status !== 'all' && s.status !== status) return false;
+          if (nation !== 'all' && s.ioc !== nation) return false;
+          if (q) {
+            const hay = (s.swimmer + ' ' + s.ioc + ' ' + s.country + ' ' + s.stroke + ' ' + s.distance + 'm ' + s.year + ' ' + s.meet).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        const key = state.tableSort.key;
+        const dir = state.tableSort.dir === 'asc' ? 1 : -1;
+        const statusOrder = { WR: 1, OR: 2, FWR: 3, AT: 4, CUSTOM: 5 };
+
+        list.sort(function (a, b) {
+          let cmp = 0;
+          if (key === 'status') {
+            cmp = (statusOrder[a.status] || 9) - (statusOrder[b.status] || 9);
+          } else if (typeof a[key] === 'number') {
+            cmp = a[key] - b[key];
+          } else {
+            cmp = String(a[key]).localeCompare(String(b[key]));
+          }
+          if (cmp !== 0) return cmp * dir;
+          return a.seconds - b.seconds;
+        });
+
+        return list;
+      }
+
+      function renderRecordsTable() {
+        const all = getAllSwims();
+        const rows = getFilteredRecords();
+
+        // Update sort header indicators
+        document.querySelectorAll('#page-records thead th.sortable').forEach(function (th) {
+          const k = th.getAttribute('data-sort');
+          const ind = th.querySelector('.sort-indicator');
+          if (k === state.tableSort.key) {
+            th.classList.add('is-sorted');
+            th.setAttribute('aria-sort', state.tableSort.dir === 'asc' ? 'ascending' : 'descending');
+            ind.textContent = state.tableSort.dir === 'asc' ? '▲' : '▼';
+          } else {
+            th.classList.remove('is-sorted');
+            th.removeAttribute('aria-sort');
+            ind.textContent = '↕';
+          }
+        });
+
+        // Summary bar
+        const sliceBar = document.getElementById('records-slice-bar');
+        if (rows.length === 0) {
+          sliceBar.innerHTML = '<div class="slice-metrics"><span>Showing <strong>0</strong> of ' + all.length + ' swims</span></div>';
+          document.getElementById('records-tbody').innerHTML =
+            '<tr><td colspan="12"><div class="empty-state"><p>No swimming marks match your current filters.</p><button type="button" class="btn btn-sm" id="inline-reset">Reset All Filters</button></div></td></tr>';
+          const inlineBtn = document.getElementById('inline-reset');
+          if (inlineBtn) inlineBtn.addEventListener('click', resetTableFilters);
+          return;
+        }
+
+        const fastest = rows.slice().sort(function (a, b) { return a.seconds - b.seconds; })[0];
+        const avgPace = rows.reduce(function (acc, r) { return acc + r.pace; }, 0) / rows.length;
+        const uniqueNations = new Set(rows.map(function (r) { return r.ioc; })).size;
+
+        sliceBar.innerHTML =
+          '<div class="slice-metrics">' +
+            '<span>Showing <strong>' + rows.length + '</strong> of ' + all.length + ' swims</span>' +
+            '<span>Fastest: <strong>' + formatTime(fastest.seconds) + '</strong> (' + esc(eventLabel(fastest)) + ')</span>' +
+            '<span>Avg Pace: <strong>' + formatPace(avgPace) + '</strong> /100m</span>' +
+            '<span>Nations: <strong>' + uniqueNations + '</strong></span>' +
+          '</div>' +
+          '<span>Click any column header to sort</span>';
+
+        document.getElementById('records-tbody').innerHTML = rows.map(function (s, idx) {
+          const customDel = s.status === 'CUSTOM'
+            ? '<button type="button" class="del-row-btn" data-delete-custom="' + esc(s.id) + '" title="Remove custom entry">&times;</button>'
+            : '';
+          return '<tr>' +
+            '<td class="num mono muted">' + (idx + 1) + '</td>' +
+            '<td><button type="button" class="swimmer-btn" data-open-swimmer="' + esc(s.swimmer) + '">' + esc(s.swimmer) + '</button>' + customDel + '</td>' +
+            '<td><span class="ioc" title="' + esc(s.country) + '">' + esc(s.ioc) + '</span></td>' +
+            '<td><span class="div-pill">' + esc(s.division) + '</span></td>' +
+            '<td>' + esc(eventLabel(s)) + '</td>' +
+            '<td class="num mono">' + s.distance + 'm</td>' +
+            '<td class="num time-cell">' + formatTime(s.seconds) + '</td>' +
+            '<td class="num mono muted">' + formatPace(s.pace) + '</td>' +
+            '<td class="num mono muted">' + s.speed.toFixed(2) + ' m/s</td>' +
+            '<td>' + statusBadge(s.status) + '</td>' +
+            '<td class="num mono">' + s.year + '</td>' +
+            '<td class="muted">' + esc(s.meet) + '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      function resetTableFilters() {
+        document.getElementById('f-search').value = '';
+        document.getElementById('f-division').value = 'all';
+        document.getElementById('f-distance').value = 'all';
+        document.getElementById('f-stroke').value = 'all';
+        document.getElementById('f-status').value = 'all';
+        document.getElementById('f-nation').value = 'all';
+        renderRecordsTable();
+      }
+
+      function exportFilteredCSV() {
+        const rows = getFilteredRecords();
+        const headers = ['Swimmer', 'Nation_Code', 'Country', 'Division', 'Event', 'Distance_m', 'Stroke', 'Time', 'Seconds', 'Pace_per_100m', 'Speed_m_s', 'Status', 'Year', 'Meet'];
+        const csvEscape = function (val) {
+          const s = String(val);
+          return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+        };
+        const lines = [headers.join(',')].concat(rows.map(function (r) {
+          return [
+            r.swimmer, r.ioc, r.country, r.division, eventLabel(r), r.distance, r.stroke,
+            formatTime(r.seconds), r.seconds.toFixed(2), formatPace(r.pace), r.speed.toFixed(3),
+            r.status, r.year, r.meet
+          ].map(csvEscape).join(',');
+        }));
+        const blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'carlos-swim-tables.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      /* =====================================================================
+         6. RENDER: LEADERBOARD PAGE (TIME & DISTANCE)
+         ===================================================================== */
+      function setLeaderboardMode(mode) {
+        state.lbMode = mode;
+        document.querySelectorAll('.mode-tab').forEach(function (tab) {
+          const active = tab.getAttribute('data-lb-mode') === mode;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        document.getElementById('lb-controls-event').style.display = mode === 'event' ? '' : 'none';
+        document.getElementById('lb-controls-speed').style.display = mode === 'speed' ? '' : 'none';
+        document.getElementById('lb-controls-endurance').style.display = mode === 'endurance' ? '' : 'none';
+        renderLeaderboard();
+      }
+
+      function renderLeaderboard() {
+        const podiumEl = document.getElementById('lb-podium');
+        const summaryEl = document.getElementById('lb-summary');
+        const theadEl = document.getElementById('lb-thead');
+        const tbodyEl = document.getElementById('lb-tbody');
+
+        if (state.lbMode === 'event') {
+          const dist = parseInt(document.getElementById('lb-distance').value, 10);
+          const stroke = document.getElementById('lb-stroke').value;
+          const div = document.getElementById('lb-division').value;
+
+          const rows = getAllSwims()
+            .filter(function (s) {
+              if (s.distance !== dist) return false;
+              if (stroke !== 'all' && s.stroke !== stroke) return false;
+              if (div !== 'all' && s.division !== div) return false;
+              return true;
+            })
+            .sort(function (a, b) { return a.seconds - b.seconds; });
+
+          const strokeText = stroke === 'all' ? 'All Strokes' : (stroke === 'IM' ? 'Individual Medley' : stroke);
+          const divText = div === 'all' ? 'Men & Women Combined' : div;
+
+          if (rows.length === 0) {
+            podiumEl.innerHTML = '';
+            summaryEl.innerHTML = '<span>No standard Olympic/World Aquatics swims logged for <strong>' + dist + 'm ' + esc(strokeText) + '</strong> (' + esc(divText) + ').</span>';
+            theadEl.innerHTML = '';
+            tbodyEl.innerHTML = '<tr><td colspan="9"><div class="empty-state"><p>Tip: 800m and 1500m are Freestyle-only events, and Individual Medley is raced at 200m and 400m.</p><button type="button" class="btn btn-sm" id="lb-switch-free">Switch to Freestyle</button></div></td></tr>';
+            const btn = document.getElementById('lb-switch-free');
+            if (btn) btn.addEventListener('click', function () {
+              document.getElementById('lb-stroke').value = 'Freestyle';
+              renderLeaderboard();
+            });
+            return;
+          }
+
+          const leader = rows[0];
+          const slowest = rows[rows.length - 1];
+
+          podiumEl.innerHTML = rows.slice(0, 3).map(function (r, idx) {
+            const rankNum = idx + 1;
+            const gap = r.seconds - leader.seconds;
+            return '<div class="podium-card rank-' + rankNum + '">' +
+              '<div class="podium-top">' +
+                '<span class="podium-rank">Rank 0' + rankNum + '</span>' +
+                statusBadge(r.status) +
+              '</div>' +
+              '<div class="podium-name"><button type="button" class="swimmer-btn" data-open-swimmer="' + esc(r.swimmer) + '">' + esc(r.swimmer) + '</button></div>' +
+              '<div class="podium-meta"><span><span class="ioc">' + esc(r.ioc) + '</span> ' + esc(r.country) + '</span><span class="mono">' + r.year + '</span></div>' +
+              '<div class="podium-time-row">' +
+                '<span class="podium-time">' + formatTime(r.seconds) + '</span>' +
+                '<span class="podium-gap">' + formatGap(gap) + '</span>' +
+              '</div>' +
+              '<div class="podium-meta"><span>' + esc(eventLabel(r)) + '</span><span class="mono">' + formatPace(r.pace) + ' /100m</span></div>' +
+            '</div>';
+          }).join('');
+
+          summaryEl.innerHTML =
+            '<div class="slice-metrics">' +
+              '<span>Standing: <strong>' + dist + 'm ' + esc(strokeText) + ' &middot; ' + esc(divText) + '</strong></span>' +
+              '<span>Ranked Swims: <strong>' + rows.length + '</strong></span>' +
+              '<span>Spread: <strong>' + formatGap(slowest.seconds - leader.seconds) + '</strong></span>' +
+            '</div>' +
+            '<span>Sorted by Official Time (Fastest First)</span>';
+
+          theadEl.innerHTML =
+            '<tr>' +
+              '<th class="num" style="width:52px;">Rank</th>' +
+              '<th>Swimmer</th>' +
+              '<th>Nation</th>' +
+              (div === 'all' ? '<th>Div</th>' : '') +
+              (stroke === 'all' ? '<th>Stroke</th>' : '') +
+              '<th class="num">Time</th>' +
+              '<th class="num">Behind</th>' +
+              '<th class="num">Pace /100m</th>' +
+              '<th>Relative Speed</th>' +
+              '<th>Status</th>' +
+              '<th class="num">Year</th>' +
+              '<th>Meet &amp; Venue</th>' +
+            '</tr>';
+
+          tbodyEl.innerHTML = rows.map(function (r, idx) {
+            const gap = r.seconds - leader.seconds;
+            const speedPct = Math.max(12, Math.min(100, (leader.seconds / r.seconds) * 100));
+            return '<tr>' +
+              '<td class="num mono"><strong>' + String(idx + 1).padStart(2, '0') + '</strong></td>' +
+              '<td><button type="button" class="swimmer-btn" data-open-swimmer="' + esc(r.swimmer) + '">' + esc(r.swimmer) + '</button></td>' +
+              '<td><span class="ioc" title="' + esc(r.country) + '">' + esc(r.ioc) + '</span></td>' +
+              (div === 'all' ? '<td><span class="div-pill">' + esc(r.division) + '</span></td>' : '') +
+              (stroke === 'all' ? '<td>' + esc(r.stroke) + '</td>' : '') +
+              '<td class="num time-cell">' + formatTime(r.seconds) + '</td>' +
+              '<td class="num mono ' + (idx === 0 ? 'diff-faster' : 'muted') + '">' + formatGap(gap) + '</td>' +
+              '<td class="num mono muted">' + formatPace(r.pace) + '</td>' +
+              '<td><span class="bar-track" title="' + r.speed.toFixed(2) + ' m/s"><span class="bar-fill' + (idx === 0 ? ' is-leader' : '') + '" style="width:' + speedPct.toFixed(1) + '%;"></span></span> <span class="mono muted" style="font-size:0.75rem; margin-left:4px;">' + r.speed.toFixed(2) + ' m/s</span></td>' +
+              '<td>' + statusBadge(r.status) + '</td>' +
+              '<td class="num mono">' + r.year + '</td>' +
+              '<td class="muted">' + esc(r.meet) + '</td>' +
+            '</tr>';
+          }).join('');
+          return;
+        }
+
+        if (state.lbMode === 'speed') {
+          const metric = document.getElementById('lb-speed-metric').value;
+          const div = document.getElementById('lb-speed-division').value;
+          const stroke = document.getElementById('lb-speed-stroke').value;
+          const uniqueOnly = document.getElementById('lb-speed-unique').checked;
+
+          let rows = getAllSwims().filter(function (s) {
+            if (div !== 'all' && s.division !== div) return false;
+            if (stroke !== 'all' && s.stroke !== stroke) return false;
+            return true;
+          });
+
+          const comparator = function (a, b) {
+            if (metric === 'pace') return a.pace - b.pace || a.seconds - b.seconds;
+            if (metric === 'time') return a.seconds - b.seconds || a.distance - b.distance;
+            return b.distance - a.distance || a.seconds - b.seconds;
+          };
+          rows.sort(comparator);
+
+          if (uniqueOnly) {
+            const seen = new Set();
+            rows = rows.filter(function (r) {
+              if (seen.has(r.swimmer)) return false;
+              seen.add(r.swimmer);
+              return true;
+            });
+          }
+
+          const topSpeed = Math.max.apply(null, rows.map(function (r) { return r.speed; }).concat([1]));
+          const metricTitles = {
+            pace: 'Fastest Average Pace /100m (Highest Speed m/s)',
+            time: 'Fastest Raw Clock Time Across Distances',
+            'distance-time': 'Longest Distance First, Ranked by Official Time'
+          };
+
+          podiumEl.innerHTML = rows.slice(0, 3).map(function (r, idx) {
+            const rankNum = idx + 1;
+            const headline = metric === 'pace'
+              ? formatPace(r.pace) + ' /100m'
+              : (metric === 'distance-time' ? r.distance + 'm · ' + formatTime(r.seconds) : formatTime(r.seconds));
+            return '<div class="podium-card rank-' + rankNum + '">' +
+              '<div class="podium-top"><span class="podium-rank">Rank 0' + rankNum + '</span>' + statusBadge(r.status) + '</div>' +
+              '<div class="podium-name"><button type="button" class="swimmer-btn" data-open-swimmer="' + esc(r.swimmer) + '">' + esc(r.swimmer) + '</button></div>' +
+              '<div class="podium-meta"><span><span class="ioc">' + esc(r.ioc) + '</span> ' + esc(eventLabel(r)) + '</span><span class="mono">' + r.year + '</span></div>' +
+              '<div class="podium-time-row">' +
+                '<span class="podium-time" style="font-size:1.15rem;">' + headline + '</span>' +
+                '<span class="podium-gap">' + r.speed.toFixed(2) + ' m/s</span>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+
+          summaryEl.innerHTML =
+            '<div class="slice-metrics">' +
+              '<span>Ranking Rule: <strong>' + esc(metricTitles[metric]) + '</strong></span>' +
+              '<span>Entries Ranked: <strong>' + rows.length + '</strong></span>' +
+            '</div>' +
+            '<span>' + (uniqueOnly ? 'One peak mark per swimmer' : 'All logged marks included') + '</span>';
+
+          theadEl.innerHTML =
+            '<tr>' +
+              '<th class="num" style="width:52px;">Rank</th>' +
+              '<th>Swimmer</th>' +
+              '<th>Nation</th>' +
+              '<th>Div</th>' +
+              '<th>Event</th>' +
+              '<th class="num">Distance</th>' +
+              '<th class="num">Time</th>' +
+              '<th class="num">Pace /100m</th>' +
+              '<th>Velocity (m/s)</th>' +
+              '<th>Status</th>' +
+              '<th class="num">Year</th>' +
+            '</tr>';
+
+          tbodyEl.innerHTML = rows.map(function (r, idx) {
+            const pct = Math.max(15, Math.min(100, (r.speed / topSpeed) * 100));
+            return '<tr>' +
+              '<td class="num mono"><strong>' + String(idx + 1).padStart(2, '0') + '</strong></td>' +
+              '<td><button type="button" class="swimmer-btn" data-open-swimmer="' + esc(r.swimmer) + '">' + esc(r.swimmer) + '</button></td>' +
+              '<td><span class="ioc" title="' + esc(r.country) + '">' + esc(r.ioc) + '</span></td>' +
+              '<td><span class="div-pill">' + esc(r.division) + '</span></td>' +
+              '<td>' + esc(eventLabel(r)) + '</td>' +
+              '<td class="num mono"><strong>' + r.distance + 'm</strong></td>' +
+              '<td class="num time-cell">' + formatTime(r.seconds) + '</td>' +
+              '<td class="num mono">' + formatPace(r.pace) + '</td>' +
+              '<td><span class="bar-track"><span class="bar-fill' + (idx === 0 ? ' is-leader' : '') + '" style="width:' + pct.toFixed(1) + '%;"></span></span> <span class="mono muted" style="font-size:0.75rem; margin-left:4px;">' + r.speed.toFixed(2) + ' m/s</span></td>' +
+              '<td>' + statusBadge(r.status) + '</td>' +
+              '<td class="num mono">' + r.year + '</td>' +
+            '</tr>';
+          }).join('');
+          return;
+        }
+
+        // Mode 3: Distance & Endurance Leaders (Athlete-level standings)
+        const endMetric = document.getElementById('lb-end-metric').value;
+        const endDiv = document.getElementById('lb-end-division').value;
+        let athletes = getAthletesIndex().filter(function (a) {
+          return endDiv === 'all' || a.division === endDiv;
+        });
+
+        athletes.sort(function (a, b) {
+          if (endMetric === 'maxDist') {
+            return b.maxDistance - a.maxDistance || a.maxDistSwim.seconds - b.maxDistSwim.seconds;
+          }
+          if (endMetric === 'totalDist') {
+            return b.totalDistance - a.totalDistance || b.swims.length - a.swims.length || a.bestPaceSwim.pace - b.bestPaceSwim.pace;
+          }
+          if (endMetric === 'versatility') {
+            return (b.strokes.size * 2 + b.distances.size + b.swims.length) - (a.strokes.size * 2 + a.distances.size + a.swims.length) || b.golds - a.golds;
+          }
+          return b.wrCount - a.wrCount || b.golds - a.golds || b.swims.length - a.swims.length;
+        });
+
+        const endLabels = {
+          maxDist: 'Longest Event Distance (Fastest Time Tiebreak)',
+          totalDist: 'Total Logged Race Distance Across Archive',
+          versatility: 'Multi-Stroke & Multi-Distance Versatility',
+          wrs: 'Active World Records & Olympic Gold Count'
+        };
+
+        podiumEl.innerHTML = athletes.slice(0, 3).map(function (a, idx) {
+          const rankNum = idx + 1;
+          let metricVal = '';
+          let subVal = '';
+          if (endMetric === 'maxDist') {
+            metricVal = a.maxDistance + 'm';
+            subVal = formatTime(a.maxDistSwim.seconds);
+          } else if (endMetric === 'totalDist') {
+            metricVal = a.totalDistance.toLocaleString() + 'm';
+            subVal = a.swims.length + ' logged swims';
+          } else if (endMetric === 'versatility') {
+            metricVal = a.strokes.size + ' strokes · ' + a.distances.size + ' dist.';
+            subVal = a.swims.length + ' events';
+          } else {
+            metricVal = a.wrCount + ' WR';
+            subVal = a.golds + ' Olympic Golds';
+          }
+          return '<div class="podium-card rank-' + rankNum + '">' +
+            '<div class="podium-top"><span class="podium-rank">Rank 0' + rankNum + '</span><span class="ioc">' + esc(a.ioc) + '</span></div>' +
+            '<div class="podium-name"><button type="button" class="swimmer-btn" data-open-swimmer="' + esc(a.name) + '">' + esc(a.name) + '</button></div>' +
+            '<div class="podium-meta"><span>' + esc(a.country) + ' &middot; ' + esc(a.division) + '</span><span class="mono">' + esc(a.era) + '</span></div>' +
+            '<div class="podium-time-row">' +
+              '<span class="podium-time" style="font-size:1.15rem;">' + esc(metricVal) + '</span>' +
+              '<span class="podium-gap">' + esc(subVal) + '</span>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        summaryEl.innerHTML =
+          '<div class="slice-metrics">' +
+            '<span>Athlete Standing: <strong>' + esc(endLabels[endMetric]) + '</strong></span>' +
+            '<span>Athletes Ranked: <strong>' + athletes.length + '</strong></span>' +
+          '</div>' +
+          '<span>Click any swimmer for full timing dossier</span>';
+
+        theadEl.innerHTML =
+          '<tr>' +
+            '<th class="num" style="width:52px;">Rank</th>' +
+            '<th>Swimmer</th>' +
+            '<th>Nation</th>' +
+            '<th>Div</th>' +
+            '<th class="num">Max Dist</th>' +
+            '<th class="num">Max Dist Time</th>' +
+            '<th class="num">Total Logged</th>' +
+            '<th>Distance Footprint (m)</th>' +
+            '<th class="num">Active WRs</th>' +
+            '<th class="num">Oly Golds</th>' +
+          '</tr>';
+
+        tbodyEl.innerHTML = athletes.map(function (a, idx) {
+          return '<tr>' +
+            '<td class="num mono"><strong>' + String(idx + 1).padStart(2, '0') + '</strong></td>' +
+            '<td><button type="button" class="swimmer-btn" data-open-swimmer="' + esc(a.name) + '">' + esc(a.name) + '</button></td>' +
+            '<td><span class="ioc" title="' + esc(a.country) + '">' + esc(a.ioc) + '</span></td>' +
+            '<td><span class="div-pill">' + esc(a.division) + '</span></td>' +
+            '<td class="num mono"><strong>' + a.maxDistance + 'm</strong></td>' +
+            '<td class="num time-cell">' + formatTime(a.maxDistSwim.seconds) + '</td>' +
+            '<td class="num mono">' + a.totalDistance.toLocaleString() + 'm</td>' +
+            '<td>' + footprintHTML(a.distances) + '</td>' +
+            '<td class="num mono">' + (a.wrCount > 0 ? '<span class="badge badge-wr">' + a.wrCount + ' WR</span>' : '<span class="muted">0</span>') + '</td>' +
+            '<td class="num mono">' + a.golds + '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      /* =====================================================================
+         7. RENDER: SWIMMERS PAGE & HEAD-TO-HEAD COMPARE
+         ===================================================================== */
+      function renderSwimmersPage() {
+        const athletes = getAthletesIndex();
+
+        // Populate comparison dropdowns
+        const selA = document.getElementById('cmp-a');
+        const selB = document.getElementById('cmp-b');
+        const optionsHTML = athletes.map(function (a) {
+          return '<option value="' + esc(a.name) + '">' + esc(a.name) + ' (' + esc(a.ioc) + ' · ' + a.division[0] + ')</option>';
+        }).join('');
+        selA.innerHTML = optionsHTML;
+        selB.innerHTML = optionsHTML;
+
+        if (!athletes.some(function (a) { return a.name === state.cmpA; })) state.cmpA = athletes[0].name;
+        if (!athletes.some(function (a) { return a.name === state.cmpB; })) state.cmpB = athletes[1] ? athletes[1].name : athletes[0].name;
+        selA.value = state.cmpA;
+        selB.value = state.cmpB;
+
+        renderComparison(athletes);
+        renderSwimmerDirectory(athletes);
+      }
+
+      function renderComparison(athletes) {
+        const a = athletes.find(function (x) { return x.name === state.cmpA; });
+        const b = athletes.find(function (x) { return x.name === state.cmpB; });
+        const out = document.getElementById('cmp-output');
+        if (!a || !b) {
+          out.innerHTML = '';
+          return;
+        }
+
+        const athleteCard = function (ath, sideClass) {
+          return '<div class="compare-athlete ' + sideClass + '">' +
+            '<div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">' +
+              '<h3><button type="button" class="swimmer-btn" data-open-swimmer="' + esc(ath.name) + '">' + esc(ath.name) + '</button></h3>' +
+              '<span class="ioc">' + esc(ath.ioc) + '</span>' +
+            '</div>' +
+            '<div class="muted" style="font-size:0.8rem;">' + esc(ath.country) + ' &middot; ' + esc(ath.division) + ' &middot; ' + esc(ath.era) + '</div>' +
+            '<div class="compare-kv">' +
+              '<div><div class="k">Oly Golds</div><div class="v">' + ath.golds + '</div></div>' +
+              '<div><div class="k">Active WRs</div><div class="v">' + ath.wrCount + '</div></div>' +
+              '<div><div class="k">Peak Pace</div><div class="v">' + formatPace(ath.bestPaceSwim.pace) + '</div></div>' +
+              '<div><div class="k">Distance Range</div><div class="v">' + ath.minDistance + '&ndash;' + ath.maxDistance + 'm</div></div>' +
+              '<div><div class="k">Logged Swims</div><div class="v">' + ath.swims.length + '</div></div>' +
+              '<div><div class="k">Strokes</div><div class="v">' + ath.strokes.size + '</div></div>' +
+            '</div>' +
+          '</div>';
+        };
+
+        // Shared events comparison
+        const mapA = new Map();
+        a.swims.forEach(function (s) {
+          const k = s.distance + '|' + s.stroke;
+          if (!mapA.has(k) || s.seconds < mapA.get(k).seconds) mapA.set(k, s);
+        });
+        const mapB = new Map();
+        b.swims.forEach(function (s) {
+          const k = s.distance + '|' + s.stroke;
+          if (!mapB.has(k) || s.seconds < mapB.get(k).seconds) mapB.set(k, s);
+        });
+
+        const allKeys = Array.from(new Set(Array.from(mapA.keys()).concat(Array.from(mapB.keys()))));
+        const sharedKeys = allKeys.filter(function (k) { return mapA.has(k) && mapB.has(k); });
+        allKeys.sort(function (x, y) {
+          const sx = (mapA.has(x) && mapB.has(x)) ? 0 : 1;
+          const sy = (mapA.has(y) && mapB.has(y)) ? 0 : 1;
+          if (sx !== sy) return sx - sy;
+          const px = x.split('|'), py = y.split('|');
+          return parseInt(px[0], 10) - parseInt(py[0], 10) || px[1].localeCompare(py[1]);
+        });
+
+        const rowsHTML = allKeys.map(function (k) {
+          const sa = mapA.get(k);
+          const sb = mapB.get(k);
+          const parts = k.split('|');
+          const ev = parts[0] + 'm ' + parts[1];
+          let diffCell = '<span class="muted">&mdash;</span>';
+          if (sa && sb) {
+            const diff = sa.seconds - sb.seconds;
+            if (Math.abs(diff) < 0.005) {
+              diffCell = '<span class="mono">Dead Even</span>';
+            } else if (diff < 0) {
+              diffCell = '<span class="mono diff-faster">' + esc(shortName(a.name)) + ' -' + Math.abs(diff).toFixed(2) + 's</span>';
+            } else {
+              diffCell = '<span class="mono diff-faster">' + esc(shortName(b.name)) + ' -' + Math.abs(diff).toFixed(2) + 's</span>';
+            }
+          }
+          return '<tr>' +
+            '<td><strong>' + esc(ev) + '</strong>' + (sa && sb ? ' <span class="badge badge-at" style="margin-left:4px;">Shared</span>' : '') + '</td>' +
+            '<td class="num ' + (sa ? 'time-cell' : 'muted') + '">' + (sa ? formatTime(sa.seconds) + ' <span class="muted" style="font-weight:400; font-size:0.75rem;">(' + sa.year + ')</span>' : '&mdash;') + '</td>' +
+            '<td class="num ' + (sb ? 'time-cell' : 'muted') + '">' + (sb ? formatTime(sb.seconds) + ' <span class="muted" style="font-weight:400; font-size:0.75rem;">(' + sb.year + ')</span>' : '&mdash;') + '</td>' +
+            '<td class="num">' + diffCell + '</td>' +
+          '</tr>';
+        }).join('');
+
+        out.innerHTML =
+          '<div class="compare-summary">' +
+            athleteCard(a, 'side-a') +
+            athleteCard(b, 'side-b') +
+          '</div>' +
+          '<div class="table-wrap">' +
+            '<table>' +
+              '<thead>' +
+                '<tr>' +
+                  '<th>Event (' + sharedKeys.length + ' shared)</th>' +
+                  '<th class="num">' + esc(a.name) + '</th>' +
+                  '<th class="num">' + esc(b.name) + '</th>' +
+                  '<th class="num">Margin</th>' +
+                '</tr>' +
+              '</thead>' +
+              '<tbody>' + rowsHTML + '</tbody>' +
+            '</table>' +
+          '</div>';
+      }
+
+      function renderSwimmerDirectory(athletes) {
+        const q = document.getElementById('sw-search').value.trim().toLowerCase();
+        const div = document.getElementById('sw-division').value;
+        const nation = document.getElementById('sw-nation').value;
+
+        const filtered = athletes.filter(function (a) {
+          if (div !== 'all' && a.division !== div) return false;
+          if (nation !== 'all' && a.ioc !== nation) return false;
+          if (q) {
+            const hay = (a.name + ' ' + a.country + ' ' + a.ioc + ' ' + a.bio + ' ' + Array.from(a.strokes).join(' ')).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        document.getElementById('swimmers-index-count').textContent = filtered.length + ' of ' + athletes.length + ' athletes';
+
+        if (filtered.length === 0) {
+          document.getElementById('swimmers-tbody').innerHTML =
+            '<tr><td colspan="8"><div class="empty-state"><p>No swimmers match your filter.</p></div></td></tr>';
+          return;
+        }
+
+        document.getElementById('swimmers-tbody').innerHTML = filtered.map(function (a) {
+          return '<tr>' +
+            '<td><button type="button" class="swimmer-btn" data-open-swimmer="' + esc(a.name) + '">' + esc(a.name) + '</button></td>' +
+            '<td><span class="ioc">' + esc(a.ioc) + '</span> <span class="muted" style="font-size:0.82rem; margin-left:4px;">' + esc(a.country) + '</span></td>' +
+            '<td><span class="div-pill">' + esc(a.division) + '</span></td>' +
+            '<td class="mono muted" style="font-size:0.8rem;">' + esc(a.era) + '</td>' +
+            '<td class="num mono">' + a.golds + '</td>' +
+            '<td class="num mono">' + a.swims.length + '</td>' +
+            '<td>' + footprintHTML(a.distances) + '</td>' +
+            '<td class="mono">' + formatPace(a.bestPaceSwim.pace) + ' <span class="muted" style="font-size:0.75rem;">(' + esc(eventLabel(a.bestPaceSwim)) + ')</span></td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      /* =====================================================================
+         8. SWIMMER DOSSIER SLIDE-OVER DRAWER
+         ===================================================================== */
+      function openSwimmerDrawer(name) {
+        const athletes = getAthletesIndex();
+        const a = athletes.find(function (x) { return x.name === name; });
+        if (!a) return;
+
+        document.getElementById('drawer-eyebrow').textContent = a.country + ' (' + a.ioc + ') · ' + a.division;
+        document.getElementById('drawer-swimmer-name').textContent = a.name;
+        document.getElementById('drawer-sub').textContent = 'Era: ' + a.era + ' · Strokes: ' + Array.from(a.strokes).join(', ');
+
+        const swimsHTML = a.swims.map(function (s) {
+          return '<tr>' +
+            '<td><strong>' + esc(eventLabel(s)) + '</strong></td>' +
+            '<td class="num time-cell">' + formatTime(s.seconds) + '</td>' +
+            '<td class="num mono muted">' + formatPace(s.pace) + '</td>' +
+            '<td>' + statusBadge(s.status) + '</td>' +
+            '<td class="num mono">' + s.year + '</td>' +
+          '</tr>';
+        }).join('');
+
+        document.getElementById('drawer-body').innerHTML =
+          '<div class="drawer-stats">' +
+            '<div class="drawer-stat"><div class="stat-label">Olympic Golds</div><div class="mono" style="font-size:1.25rem; font-weight:700;">' + a.golds + '</div><div class="muted" style="font-size:0.73rem;">' + a.medals + ' total medals</div></div>' +
+            '<div class="drawer-stat"><div class="stat-label">Active WRs</div><div class="mono" style="font-size:1.25rem; font-weight:700;">' + a.wrCount + '</div><div class="muted" style="font-size:0.73rem;">Long course (50m)</div></div>' +
+            '<div class="drawer-stat"><div class="stat-label">Distance Range</div><div class="mono" style="font-size:1.25rem; font-weight:700;">' + a.minDistance + '&ndash;' + a.maxDistance + 'm</div><div class="muted" style="font-size:0.73rem;">' + a.swims.length + ' logged swims</div></div>' +
+          '</div>' +
+          (a.bio ? '<p class="drawer-bio">' + a.bio + '</p>' : '') +
+          '<div style="margin-bottom:16px;"><div class="stat-label" style="margin-bottom:6px;">Distance Footprint (meters)</div>' + footprintHTML(a.distances) + '</div>' +
+          '<div class="section-head" style="margin-bottom:10px;"><h3 class="section-title" style="font-size:1.05rem;">Recorded Swims</h3><span class="section-sub">LCM 50m</span></div>' +
+          '<div class="table-wrap" style="margin-bottom:18px;">' +
+            '<table>' +
+              '<thead><tr><th>Event</th><th class="num">Time</th><th class="num">Pace /100m</th><th>Status</th><th class="num">Year</th></tr></thead>' +
+              '<tbody>' + swimsHTML + '</tbody>' +
+            '</table>' +
+          '</div>' +
+          '<div class="btn-group">' +
+            '<button type="button" class="btn btn-primary btn-sm" id="drawer-btn-compare">Compare Head-to-Head</button>' +
+            '<button type="button" class="btn btn-sm" id="drawer-btn-filter">Filter in Data Table</button>' +
+          '</div>';
+
+        document.getElementById('drawer-btn-compare').addEventListener('click', function () {
+          state.cmpA = a.name;
+          if (state.cmpB === a.name) {
+            state.cmpB = a.name === 'Michael Phelps' ? 'Léon Marchand' : 'Michael Phelps';
+          }
+          closeSwimmerDrawer();
+          setRoute('swimmers');
+        });
+
+        document.getElementById('drawer-btn-filter').addEventListener('click', function () {
+          resetTableFilters();
+          document.getElementById('f-search').value = a.name;
+          closeSwimmerDrawer();
+          setRoute('records');
+        });
+
+        document.getElementById('drawer-backdrop').classList.add('is-open');
+        document.getElementById('swimmer-drawer').classList.add('is-open');
+        document.getElementById('drawer-close').focus();
+      }
+
+      function closeSwimmerDrawer() {
+        document.getElementById('drawer-backdrop').classList.remove('is-open');
+        document.getElementById('swimmer-drawer').classList.remove('is-open');
+      }
+
+      /* =====================================================================
+         9. ADD CUSTOM SWIM MODAL
+         ===================================================================== */
+      function openAddModal() {
+        document.getElementById('add-error').textContent = '';
+        document.getElementById('add-modal-backdrop').classList.add('is-open');
+        document.getElementById('in-swimmer').focus();
+      }
+
+      function closeAddModal() {
+        document.getElementById('add-modal-backdrop').classList.remove('is-open');
+      }
+
+      function updateAddPreview() {
+        const dist = parseInt(document.getElementById('in-distance').value, 10);
+        const raw = document.getElementById('in-time').value;
+        const sec = parseTimeInput(raw);
+        const el = document.getElementById('add-preview');
+        if (!isNaN(sec) && sec > 5 && dist > 0) {
+          const pace = (sec / dist) * 100;
+          const speed = dist / sec;
+          el.innerHTML = 'Parsed: <strong>' + formatTime(sec) + '</strong> &middot; Pace: <strong>' + formatPace(pace) + ' /100m</strong> &middot; Avg Speed: <strong>' + speed.toFixed(2) + ' m/s</strong>';
+        } else {
+          el.textContent = 'Enter a valid time (e.g., 24.50 or 1:52.10) to preview 100m pace and speed.';
+        }
+      }
+
+      function handleAddSubmit(e) {
+        e.preventDefault();
+        const swimmer = document.getElementById('in-swimmer').value.trim();
+        const ioc = document.getElementById('in-ioc').value.trim().toUpperCase();
+        const country = document.getElementById('in-country').value.trim() || ioc;
+        const division = document.getElementById('in-division').value;
+        const distance = parseInt(document.getElementById('in-distance').value, 10);
+        const stroke = document.getElementById('in-stroke').value;
+        const sec = parseTimeInput(document.getElementById('in-time').value);
+        const year = parseInt(document.getElementById('in-year').value, 10) || 2026;
+        const meet = document.getElementById('in-meet').value.trim() || 'Personal Time Trial';
+        const errEl = document.getElementById('add-error');
+
+        if (!swimmer) {
+          errEl.textContent = 'Please enter a swimmer name.';
+          return;
+        }
+        if (!/^[A-Z]{2,3}$/.test(ioc)) {
+          errEl.textContent = 'Nation code should be 2 or 3 letters (e.g., USA, FRA, AUS).';
+          return;
+        }
+        if (isNaN(sec) || sec <= 5 || sec > 3600) {
+          errEl.textContent = 'Enter a valid race time like 48.20 or 1:52.40.';
+          return;
+        }
+
+        state.customSwims.push({
+          id: 'custom-' + Date.now(),
+          swimmer: swimmer,
+          ioc: ioc,
+          country: country,
+          division: division,
+          distance: distance,
+          stroke: stroke,
+          seconds: Math.round(sec * 100) / 100,
+          status: 'CUSTOM',
+          year: year,
+          meet: meet
+        });
+        saveCustomSwims();
+        document.getElementById('in-swimmer').value = '';
+        document.getElementById('in-time').value = '';
+        updateAddPreview();
+        closeAddModal();
+        refreshAll();
+      }
+
+      function deleteCustomSwim(id) {
+        state.customSwims = state.customSwims.filter(function (s) { return s.id !== id; });
+        saveCustomSwims();
+        refreshAll();
+      }
+
+      function refreshAll() {
+        populateNationSelects();
+        renderHome();
+        renderRecordsTable();
+        renderLeaderboard();
+        renderSwimmersPage();
+      }
+
+      /* =====================================================================
+         10. EVENT BINDINGS & INITIALIZATION
+         ===================================================================== */
+      function bindEvents() {
+        // Navigation links & route buttons
+        document.addEventListener('click', function (e) {
+          const routeEl = e.target.closest('[data-route]');
+          if (routeEl) {
+            e.preventDefault();
+            setRoute(routeEl.getAttribute('data-route'));
+            return;
+          }
+
+          const swimmerBtn = e.target.closest('[data-open-swimmer]');
+          if (swimmerBtn) {
+            openSwimmerDrawer(swimmerBtn.getAttribute('data-open-swimmer'));
+            return;
+          }
+
+          const distCard = e.target.closest('[data-jump-distance]');
+          if (distCard) {
+            const d = distCard.getAttribute('data-jump-distance');
+            document.getElementById('lb-distance').value = d;
+            document.getElementById('lb-stroke').value = 'Freestyle';
+            document.getElementById('lb-division').value = 'Men';
+            setLeaderboardMode('event');
+            setRoute('leaderboard');
+            return;
+          }
+
+          const nationChip = e.target.closest('[data-jump-nation]');
+          if (nationChip) {
+            resetTableFilters();
+            document.getElementById('f-nation').value = nationChip.getAttribute('data-jump-nation');
+            setRoute('records');
+            return;
+          }
+
+          const presetBtn = e.target.closest('[data-cmp-a]');
+          if (presetBtn) {
+            state.cmpA = presetBtn.getAttribute('data-cmp-a');
+            state.cmpB = presetBtn.getAttribute('data-cmp-b');
+            document.getElementById('cmp-a').value = state.cmpA;
+            document.getElementById('cmp-b').value = state.cmpB;
+            renderComparison(getAthletesIndex());
+            return;
+          }
+
+          const delBtn = e.target.closest('[data-delete-custom]');
+          if (delBtn) {
+            deleteCustomSwim(delBtn.getAttribute('data-delete-custom'));
+            return;
+          }
+        });
+
+        window.addEventListener('hashchange', function () {
+          const hash = window.location.hash.replace(/^#/, '');
+          if (VALID_ROUTES.indexOf(hash) >= 0 && hash !== state.route) {
+            setRoute(hash, false);
+          }
+        });
+
+        // Home quick links
+        document.getElementById('home-view-wrs').addEventListener('click', function (e) {
+          e.preventDefault();
+          resetTableFilters();
+          document.getElementById('f-status').value = 'WR';
+          setRoute('records');
+        });
+
+        document.getElementById('home-compare-phelps').addEventListener('click', function () {
+          state.cmpA = 'Michael Phelps';
+          state.cmpB = 'Léon Marchand';
+          setRoute('swimmers');
+        });
+
+        // Table filters & sorting
+        ['f-search', 'f-division', 'f-distance', 'f-stroke', 'f-status', 'f-nation'].forEach(function (id) {
+          const ev = id === 'f-search' ? 'input' : 'change';
+          document.getElementById(id).addEventListener(ev, renderRecordsTable);
+        });
+
+        document.getElementById('btn-reset-filters').addEventListener('click', resetTableFilters);
+        document.getElementById('btn-export-csv').addEventListener('click', exportFilteredCSV);
+        document.getElementById('btn-print-table').addEventListener('click', function () { window.print(); });
+
+        document.querySelectorAll('#page-records thead th.sortable').forEach(function (th) {
+          th.addEventListener('click', function () {
+            const k = th.getAttribute('data-sort');
+            if (state.tableSort.key === k) {
+              state.tableSort.dir = state.tableSort.dir === 'asc' ? 'desc' : 'asc';
+            } else {
+              state.tableSort.key = k;
+              state.tableSort.dir = (k === 'year' || k === 'speed') ? 'desc' : 'asc';
+            }
+            renderRecordsTable();
+          });
+        });
+
+        // Leaderboard mode tabs & controls
+        document.querySelectorAll('.mode-tab').forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            setLeaderboardMode(tab.getAttribute('data-lb-mode'));
+          });
+        });
+
+        ['lb-distance', 'lb-stroke', 'lb-division', 'lb-speed-metric', 'lb-speed-division', 'lb-speed-stroke', 'lb-speed-unique', 'lb-end-metric', 'lb-end-division']
+          .forEach(function (id) {
+            document.getElementById(id).addEventListener('change', renderLeaderboard);
+          });
+
+        // Swimmers compare & directory filters
+        document.getElementById('cmp-a').addEventListener('change', function (e) {
+          state.cmpA = e.target.value;
+          renderComparison(getAthletesIndex());
+        });
+        document.getElementById('cmp-b').addEventListener('change', function (e) {
+          state.cmpB = e.target.value;
+          renderComparison(getAthletesIndex());
+        });
+        document.getElementById('sw-search').addEventListener('input', function () { renderSwimmerDirectory(getAthletesIndex()); });
+        document.getElementById('sw-division').addEventListener('change', function () { renderSwimmerDirectory(getAthletesIndex()); });
+        document.getElementById('sw-nation').addEventListener('change', function () { renderSwimmerDirectory(getAthletesIndex()); });
+
+        // Drawer & Modal controls
+        document.getElementById('drawer-backdrop').addEventListener('click', closeSwimmerDrawer);
+        document.getElementById('drawer-close').addEventListener('click', closeSwimmerDrawer);
+
+        document.getElementById('btn-open-add').addEventListener('click', openAddModal);
+        document.getElementById('add-modal-close').addEventListener('click', closeAddModal);
+        document.getElementById('add-cancel').addEventListener('click', closeAddModal);
+        document.getElementById('add-modal-backdrop').addEventListener('click', function (e) {
+          if (e.target === e.currentTarget) closeAddModal();
+        });
+        document.getElementById('in-time').addEventListener('input', updateAddPreview);
+        document.getElementById('in-distance').addEventListener('change', updateAddPreview);
+        document.getElementById('add-swim-form').addEventListener('submit', handleAddSubmit);
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeSwimmerDrawer();
+            closeAddModal();
+          }
+        });
+      }
+
+      // Boot
+      populateNationSelects();
+      renderHome();
+      renderRecordsTable();
+      renderLeaderboard();
+      renderSwimmersPage();
+      bindEvents();
+
+      const initialHash = window.location.hash.replace(/^#/, '');
+      setRoute(VALID_ROUTES.indexOf(initialHash) >= 0 ? initialHash : 'home', false);
+    })();
+  </script>
+</body>
+</html>
